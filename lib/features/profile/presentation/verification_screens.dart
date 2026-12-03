@@ -24,6 +24,7 @@ import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../../shared/widgets/ks_upload_box.dart';
 import '../../../shared/widgets/photo_source_sheet.dart';
 import '../../farmer/data/trade_doc_repository.dart';
+import '../../trade/data/trade_repository.dart';
 import '../../farmer/presentation/trade_doc_screen.dart'
     show tradeDocName, tradeDocStatusText;
 import '../../auth/data/user_repository.dart';
@@ -141,8 +142,18 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
           },
         if (business && _bizAddr != null) 'location': _bizAddr!.toMap(),
       });
+      // Bell item + phone popup: "uploaded successfully" in the app language.
+      // The upload itself is already saved, so a failure here is ignored.
+      try {
+        await ref.read(tradeRepositoryProvider).notify(
+          toUid: me.uid,
+          fromUid: me.uid,
+          type: 'verify_sent',
+          params: {'kind': business ? 'business' : 'nid'},
+        );
+      } catch (_) {}
       if (!mounted) return;
-      KsToast.show(context, l.verifySent);
+      KsToast.show(context, business ? l.nBizVerifySent : l.nVerifySent);
       context.pop();
     } catch (_) {
       if (mounted) KsToast.show(context, l.errorGeneric);

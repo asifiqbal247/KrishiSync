@@ -163,6 +163,7 @@ class BuyerListingScreen extends ConsumerWidget {
                                 thumb: KsNetImage(
                                   url: farmer?.photoUrl ?? x.farmerPhotoUrl,
                                   fallbackAsset: AppUi.avatarFarmer,
+                                  verified: farmer?.isVerified ?? false,
                                 ),
                                 title: x.farmerName,
                                 subtitle: l.farmerCardSub(

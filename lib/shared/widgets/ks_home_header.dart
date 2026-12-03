@@ -10,6 +10,7 @@ import '../../core/l10n/formatters.dart';
 import '../../features/trade/data/trade_repository.dart';
 import '../../l10n/app_localizations.dart';
 import 'app_icon.dart';
+import 'ks_verified.dart';
 
 /// HF/Home Header (292:37): h 76, px 16, gap 10. Greeting Regular 14, name
 /// Bold 20, 40px subtle circles with 20px brand bell / chat, 40px avatar.
@@ -19,6 +20,7 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
     required this.name,
     this.photoUrl,
     this.fallbackAvatar = AppUi.avatarFarmer,
+    this.verified = false,
     required this.onBell,
     required this.onChat,
     required this.onAvatar,
@@ -27,6 +29,9 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
   final String name;
   final String? photoUrl;
   final String fallbackAvatar;
+
+  /// Shows the verified tick on the avatar.
+  final bool verified;
   final VoidCallback onBell;
   final VoidCallback onChat;
   final VoidCallback onAvatar;
@@ -35,6 +40,7 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
   static const _circle = 40.0;
   static const _icon = 20.0;
   static const _gap = 10.0;
+  static const _tickOffset = -2.0;
 
   /// Unread count badge on the bell: min 18 round, 2px ring, "9+" max.
   static const _badge = 18.0;
@@ -92,18 +98,29 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(width: _gap),
                 GestureDetector(
                   onTap: onAvatar,
-                  child: ClipOval(
-                    child: SizedBox.square(
-                      dimension: _circle,
-                      child: photoUrl == null
-                          ? Image.asset(fallbackAvatar, fit: BoxFit.cover)
-                          : CachedNetworkImage(
-                              imageUrl: photoUrl!,
-                              fit: BoxFit.cover,
-                              errorWidget: (_, _, _) =>
-                                  Image.asset(fallbackAvatar),
-                            ),
-                    ),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      ClipOval(
+                        child: SizedBox.square(
+                          dimension: _circle,
+                          child: photoUrl == null
+                              ? Image.asset(fallbackAvatar, fit: BoxFit.cover)
+                              : CachedNetworkImage(
+                                  imageUrl: photoUrl!,
+                                  fit: BoxFit.cover,
+                                  errorWidget: (_, _, _) =>
+                                      Image.asset(fallbackAvatar),
+                                ),
+                        ),
+                      ),
+                      if (verified)
+                        const Positioned(
+                          right: _tickOffset,
+                          bottom: _tickOffset,
+                          child: KsVerifiedTick(),
+                        ),
+                    ],
                   ),
                 ),
               ],

@@ -70,6 +70,7 @@ class BuyerHomeScreen extends ConsumerWidget {
         name: me?.name ?? '',
         photoUrl: me?.photoUrl,
         fallbackAvatar: AppUi.avatarBuyer,
+        verified: me?.isVerified ?? false,
         onBell: () => context.push(Routes.notifications),
         onChat: () => context.push(Routes.messages),
         onAvatar: () => ref.read(buyerTabProvider.notifier).go(3),
@@ -233,6 +234,7 @@ class BuyerHomeScreen extends ConsumerWidget {
                     image: KsNetImage(
                       url: u.photoUrl,
                       fallbackAsset: AppUi.avatarFarmer,
+                      verified: u.isVerified,
                     ),
                     title: u.name,
                     line2: [

@@ -26,6 +26,7 @@ import '../../../shared/widgets/ks_skeleton.dart';
 import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../auth/data/user_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../auth/domain/app_user.dart';
 import '../../chat/presentation/chat_screens.dart' show openChatWith;
 import '../data/live_location.dart';
@@ -296,6 +297,7 @@ class _ReturnLoadsState extends ConsumerState<ReturnLoadsScreen> {
   bool _busy = false;
 
   Future<void> _accept(Delivery d, AppUser me) async {
+    if (!ensureProfile(context, me)) return;
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {

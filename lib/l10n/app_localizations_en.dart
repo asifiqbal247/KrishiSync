@@ -1554,6 +1554,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehicleNeeded => 'Add your vehicle to take loads';
 
   @override
+  String get vehicleGateTitle => 'Add your vehicle first';
+
+  @override
+  String get vehicleGateCta => 'Add vehicle';
+
+  @override
+  String get profileGateTitle => 'Complete your profile first';
+
+  @override
+  String get profileGateBody =>
+      'This step needs your name and address. Complete your profile to sell crops, place orders or take loads.';
+
+  @override
+  String get profileGateCta => 'Complete profile';
+
+  @override
+  String get profileIncomplete => 'Profile not complete';
+
+  @override
   String get loadsTitle => 'Available loads';
 
   @override
@@ -2374,6 +2393,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nVerifyRejectedBody =>
       'Please try again with a correct NID number.';
+
+  @override
+  String get nVerifySent => 'NID uploaded successfully';
+
+  @override
+  String get nBizVerifySent => 'Business papers uploaded successfully';
+
+  @override
+  String get nVerifySentBody =>
+      'Your profile will show the verified mark after a moderator checks it.';
 
   @override
   String get nReportResolved => 'Your report was resolved';

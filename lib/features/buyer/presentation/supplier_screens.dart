@@ -133,6 +133,7 @@ class _SuppliersState extends ConsumerState<SuppliersScreen> {
             url: u?.photoUrl,
             thumbSize: KsListItem.thumbSize.round(),
             fallbackAsset: AppUi.avatarFarmer,
+            verified: u?.isVerified ?? false,
           ),
           title: u?.name ?? s.farmerName,
           subtitle: l.supLine(
@@ -298,6 +299,7 @@ class SupplierProfileScreen extends ConsumerWidget {
               url: u.photoUrl,
               thumbSize: KsListItem.thumbSize.round(),
               fallbackAsset: AppUi.avatarFarmer,
+              verified: u.isVerified,
             ),
             title: u.name,
             subtitle: l.supStatusLine(

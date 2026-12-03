@@ -337,6 +337,9 @@ class _BookTruckState extends ConsumerState<BookTruckScreen> {
                 url: b.photoUrl,
                 thumbSize: KsListItem.thumbSize.round(),
                 fallbackAsset: AppUi.avatarDriver,
+                verified:
+                    ref.watch(userByIdProvider(b.transporterId)).value?.isVerified ??
+                    false,
               ),
               title: b.name,
               subtitle: l.truckSub(
@@ -413,6 +416,7 @@ class AssignedTransportScreen extends ConsumerWidget {
               url: d.transporterPhotoUrl ?? driver?.photoUrl,
               thumbSize: KsListItem.thumbSize.round(),
               fallbackAsset: AppUi.avatarDriver,
+              verified: driver?.isVerified ?? false,
             ),
             title: d.transporterName ?? '',
             subtitle: (driver?.isVerified ?? false)
@@ -660,6 +664,7 @@ class TrackingScreen extends ConsumerWidget {
                     url: d.transporterPhotoUrl ?? driver?.photoUrl,
                     thumbSize: KsListItem.thumbSize.round(),
                     fallbackAsset: AppUi.avatarDriver,
+                    verified: driver?.isVerified ?? false,
                   ),
                   title: d.transporterName ?? '',
                   subtitle: v == null

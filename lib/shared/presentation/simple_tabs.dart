@@ -142,6 +142,7 @@ class SimpleProfileTab extends ConsumerWidget {
               child: KsNetImage(
                 url: me.photoUrl,
                 thumbSize: KsListItem.thumbSize.round(),
+                verified: me.isVerified,
                 fallbackAsset: switch (role) {
                   UserRole.buyer => AppUi.avatarBuyer,
                   UserRole.transporter => AppUi.avatarDriver,
@@ -149,7 +150,7 @@ class SimpleProfileTab extends ConsumerWidget {
                 },
               ),
             ),
-            title: me.name,
+            title: me.name.trim().isEmpty ? l.profileIncomplete : me.name,
             subtitle: district.isEmpty
                 ? roleName
                 : l.roleDistrict(roleName, district),

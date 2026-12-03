@@ -82,6 +82,11 @@ class NotificationsScreen extends ConsumerWidget {
       ),
       'commit_accepted' => (l.nCommitAccepted(p['no'] ?? ''), crop),
       'verify_ok' => (l.nVerifyOk, l.nVerifyOkBody),
+      // Written by the user's own app right after the upload (69 / 139).
+      'verify_sent' => (
+        p['kind'] == 'business' ? l.nBizVerifySent : l.nVerifySent,
+        l.nVerifySentBody,
+      ),
       'verify_rejected' => (l.nVerifyRejected, l.nVerifyRejectedBody),
       'doc_ok' => (
         l.nDocOk(docName(p['doc'])),

@@ -196,6 +196,7 @@ class _FarmerLoadState extends ConsumerState<FarmerLoadScreen> {
                 url: d!.transporterPhotoUrl,
                 thumbSize: KsListItem.thumbSize.round(),
                 fallbackAsset: AppUi.avatarDriver,
+                verified: driver?.isVerified ?? false,
               ),
               title: d.transporterName ?? '',
               subtitle: [

@@ -2858,6 +2858,42 @@ abstract class AppLocalizations {
   /// **'লোড নিতে আগে গাড়ির তথ্য দিন'**
   String get vehicleNeeded;
 
+  /// No description provided for @vehicleGateTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগে গাড়ির তথ্য দিন'**
+  String get vehicleGateTitle;
+
+  /// No description provided for @vehicleGateCta.
+  ///
+  /// In bn, this message translates to:
+  /// **'গাড়ির তথ্য দিন'**
+  String get vehicleGateCta;
+
+  /// No description provided for @profileGateTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগে প্রোফাইল সম্পূর্ণ করুন'**
+  String get profileGateTitle;
+
+  /// No description provided for @profileGateBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই কাজের জন্য আপনার নাম ও ঠিকানা দরকার। প্রোফাইল সম্পূর্ণ করলে ফসল বিক্রি, অর্ডার ও লোড নেওয়া যাবে।'**
+  String get profileGateBody;
+
+  /// No description provided for @profileGateCta.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রোফাইল সম্পূর্ণ করুন'**
+  String get profileGateCta;
+
+  /// No description provided for @profileIncomplete.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রোফাইল অসম্পূর্ণ'**
+  String get profileIncomplete;
+
   /// No description provided for @loadsTitle.
   ///
   /// In bn, this message translates to:
@@ -4321,6 +4357,24 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'সঠিক NID নম্বর দিয়ে আবার চেষ্টা করুন।'**
   String get nVerifyRejectedBody;
+
+  /// No description provided for @nVerifySent.
+  ///
+  /// In bn, this message translates to:
+  /// **'NID সফলভাবে আপলোড হয়েছে'**
+  String get nVerifySent;
+
+  /// No description provided for @nBizVerifySent.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যবসার কাগজ সফলভাবে আপলোড হয়েছে'**
+  String get nBizVerifySent;
+
+  /// No description provided for @nVerifySentBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'মডারেটর যাচাই করার পর আপনার প্রোফাইলে যাচাইকৃত চিহ্ন দেখাবে।'**
+  String get nVerifySentBody;
 
   /// No description provided for @nReportResolved.
   ///

@@ -117,7 +117,9 @@ class _OfferTile extends ConsumerWidget {
       opacity: closed ? 0.6 : 1,
       child: KsListItem(
         thumb: KsNetImage(
-            url: offer.buyerPhotoUrl, fallbackAsset: AppUi.avatarBuyer),
+            url: offer.buyerPhotoUrl,
+            fallbackAsset: AppUi.avatarBuyer,
+            verified: buyer?.isVerified ?? false),
         title: offer.buyerName,
         subtitle: sub,
         trailingText:

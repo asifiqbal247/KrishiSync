@@ -23,6 +23,7 @@ import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../../shared/widgets/ks_skeleton.dart';
 import '../../auth/data/user_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../auth/domain/app_user.dart';
 import '../data/transport_repository.dart';
 import '../domain/delivery.dart';
@@ -168,13 +169,10 @@ class _LoadsScreenState extends ConsumerState<LoadsScreen> {
   }
 }
 
-/// Opens the vehicle form when the driver has no truck saved yet.
-bool ensureVehicle(BuildContext context, AppUser? me) {
-  if (me?.vehicle != null) return true;
-  KsToast.show(context, AppLocalizations.of(context).vehicleNeeded);
-  context.push(Routes.trVehicle);
-  return false;
-}
+/// Taking a load needs a complete profile and a saved truck: otherwise the
+/// "complete your profile" message opens.
+bool ensureVehicle(BuildContext context, AppUser? me) =>
+    ensureProfile(context, me);
 
 /// 144 Load Details (Figma 292:1687).
 class LoadDetailsScreen extends ConsumerStatefulWidget {

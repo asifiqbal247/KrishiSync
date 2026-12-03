@@ -53,6 +53,7 @@ class FarmerHomeScreen extends ConsumerWidget {
       appBar: KsHomeHeader(
         name: me?.name ?? '',
         photoUrl: me?.photoUrl,
+        verified: me?.isVerified ?? false,
         onBell: () => context.push(Routes.notifications),
         onChat: () => context.push(Routes.messages),
         onAvatar: () => onOpenProfile?.call(),

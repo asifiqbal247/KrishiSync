@@ -24,6 +24,7 @@ import '../../../shared/widgets/ks_states.dart';
 import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../auth/data/user_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../auth/domain/app_user.dart';
 import '../../buyer/presentation/supplier_screens.dart' show ProgressRow;
 import '../data/live_location.dart';
@@ -140,6 +141,7 @@ Future<void> _addLoad(
   Delivery d,
   AppUser me,
 ) async {
+  if (!ensureProfile(context, me)) return;
   final l = AppLocalizations.of(context);
   try {
     await ref.read(transportRepositoryProvider).placeBid(d, me, fareOf(d));

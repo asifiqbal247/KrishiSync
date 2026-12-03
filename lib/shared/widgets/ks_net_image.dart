@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../services/image_storage_service.dart';
+import 'ks_verified.dart';
 
 /// Network photo (Cloudinary) with caching, muted placeholder, and an
 /// optional bundled fallback image (e.g. the crop's catalog picture).
@@ -14,6 +15,7 @@ class KsNetImage extends ConsumerWidget {
     this.fallbackAsset,
     this.thumbSize,
     this.fit = BoxFit.cover,
+    this.verified = false,
   });
 
   final String? url;
@@ -24,8 +26,15 @@ class KsNetImage extends ConsumerWidget {
   final int? thumbSize;
   final BoxFit fit;
 
+  /// A person's picture: shows the verified tick in the top-right corner.
+  /// Only for pictures inside a sized box (list thumbs, cards).
+  final bool verified;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) =>
+      KsVerifiedPhoto(verified: verified, child: _image(context, ref));
+
+  Widget _image(BuildContext context, WidgetRef ref) {
     Widget fallback() => fallbackAsset == null
         ? const ColoredBox(color: AppColors.bgMuted)
         : Image.asset(fallbackAsset!, fit: fit);

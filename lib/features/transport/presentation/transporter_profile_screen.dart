@@ -82,6 +82,7 @@ class TransporterProfileScreen extends ConsumerWidget {
               url: u.photoUrl,
               thumbSize: KsListItem.thumbSize.round(),
               fallbackAsset: AppUi.avatarDriver,
+              verified: u.isVerified,
             ),
             title: u.name,
             subtitle: [

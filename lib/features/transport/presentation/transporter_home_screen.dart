@@ -66,6 +66,7 @@ class TransporterHomeScreen extends ConsumerWidget {
         name: me?.name ?? '',
         photoUrl: me?.photoUrl,
         fallbackAvatar: AppUi.avatarDriver,
+        verified: me?.isVerified ?? false,
         onBell: () => context.push(Routes.notifications),
         onChat: () => context.push(Routes.messages),
         onAvatar: () => tab(3),

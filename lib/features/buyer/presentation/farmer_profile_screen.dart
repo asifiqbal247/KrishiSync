@@ -71,6 +71,7 @@ class _FarmerProfileState extends ConsumerState<FarmerProfileScreen> {
                   thumb: KsNetImage(
                     url: farmer.photoUrl,
                     fallbackAsset: AppUi.avatarFarmer,
+                    verified: farmer.isVerified,
                   ),
                   title: farmer.name,
                   subtitle: [

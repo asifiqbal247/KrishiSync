@@ -1552,6 +1552,25 @@ class AppLocalizationsBn extends AppLocalizations {
   String get vehicleNeeded => 'লোড নিতে আগে গাড়ির তথ্য দিন';
 
   @override
+  String get vehicleGateTitle => 'আগে গাড়ির তথ্য দিন';
+
+  @override
+  String get vehicleGateCta => 'গাড়ির তথ্য দিন';
+
+  @override
+  String get profileGateTitle => 'আগে প্রোফাইল সম্পূর্ণ করুন';
+
+  @override
+  String get profileGateBody =>
+      'এই কাজের জন্য আপনার নাম ও ঠিকানা দরকার। প্রোফাইল সম্পূর্ণ করলে ফসল বিক্রি, অর্ডার ও লোড নেওয়া যাবে।';
+
+  @override
+  String get profileGateCta => 'প্রোফাইল সম্পূর্ণ করুন';
+
+  @override
+  String get profileIncomplete => 'প্রোফাইল অসম্পূর্ণ';
+
+  @override
   String get loadsTitle => 'উপলব্ধ লোড';
 
   @override
@@ -2369,6 +2388,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nVerifyRejectedBody => 'সঠিক NID নম্বর দিয়ে আবার চেষ্টা করুন।';
+
+  @override
+  String get nVerifySent => 'NID সফলভাবে আপলোড হয়েছে';
+
+  @override
+  String get nBizVerifySent => 'ব্যবসার কাগজ সফলভাবে আপলোড হয়েছে';
+
+  @override
+  String get nVerifySentBody =>
+      'মডারেটর যাচাই করার পর আপনার প্রোফাইলে যাচাইকৃত চিহ্ন দেখাবে।';
 
   @override
   String get nReportResolved => 'আপনার অভিযোগের সমাধান হয়েছে';

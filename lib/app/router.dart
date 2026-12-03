@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/locale_controller.dart';
 import '../features/auth/presentation/permissions_screen.dart';
+import '../features/auth/presentation/profile_gate.dart';
 import '../features/farmer/presentation/farmer_delivered_screen.dart';
 import '../features/transport/presentation/shared_truck_screens.dart';
 import '../features/farmer/data/trade_doc_repository.dart';
@@ -141,6 +142,17 @@ abstract final class Routes {
   // 13 Permissions (once, after login).
   static const permissions = '/permissions';
   static const suspended = '/suspended';
+  // Message + button when an action needs a complete profile.
+  static const completeProfile = '/complete-profile';
+
+  /// Main actions that need a complete profile (see profile_gate.dart):
+  /// sell a crop, make an offer, place an order, post a demand, create a
+  /// contract, send a freight offer.
+  static final _needsProfile = RegExp(
+    r'^(/farmer/sell|/listing/[^/]+/offer|/buyer/order/[^/]+|/demand/new'
+    r'|/contracts/new|/transporter/load/[^/]+/offer)$',
+  );
+  static bool needsProfile(String loc) => _needsProfile.hasMatch(loc);
   // 53 / 54: farmer sees the delivery and rates the buyer.
   static String farmerDelivered(String orderId) => '/delivered/$orderId';
   static String farmerRateBuyer(String orderId) => '/delivered/$orderId/rate';
@@ -317,18 +329,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
       return loc == Routes.role ? null : Routes.role;
     }
-    // 7. Profile incomplete (location picker is part of that step).
-    if (!u.profileComplete) {
-      return (loc == Routes.profileSetup || loc == Routes.locationPicker)
-          ? null
-          : Routes.profileSetup;
-    }
-    // 7b. Transporter must add a vehicle first (194).
-    if (u.role == UserRole.transporter && u.vehicle == null) {
-      return (loc == Routes.trVehicle || loc == Routes.locationPicker)
-          ? null
-          : Routes.trVehicle;
-    }
+    // 7. An incomplete profile (no name / address, or a transporter without
+    //    a vehicle) no longer blocks the app: the user may look around, and
+    //    only the main actions ask for the profile (step 10).
     // 8. Ready: leave auth screens for the role home.
     if (Routes.isPreAuth(loc) ||
         loc == Routes.permissions ||
@@ -352,6 +355,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (u.role == UserRole.admin && a == Routes.moderatorHome) continue;
         return home;
       }
+    }
+    // 10. Main actions need a complete profile: show the message + button.
+    if (Routes.needsProfile(loc) && !profileReady(u)) {
+      return Routes.completeProfile;
     }
     return null;
   }
@@ -603,6 +610,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.profileSetup,
         builder: (_, _) => const ProfileSetupScreen(),
+      ),
+      GoRoute(
+        path: Routes.completeProfile,
+        builder: (_, _) => const CompleteProfileScreen(),
       ),
       GoRoute(
         path: Routes.locationPicker,

@@ -31,6 +31,7 @@ import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../admin/data/admin_repository.dart';
 import '../../auth/data/user_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../auth/domain/app_user.dart';
 import '../../buyer/presentation/buyer_common.dart';
 import '../../transport/presentation/transport_common.dart';
@@ -770,6 +771,7 @@ class DemandDetailsScreen extends ConsumerWidget {
     num left,
     Commit? mine,
   ) async {
+    if (!ensureProfile(context, me)) return;
     final l = AppLocalizations.of(context);
     final qty = TextEditingController(
       text: mine == null ? '' : '${mine.quantityKg}',
