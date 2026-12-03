@@ -1,7 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../core/config/app_secrets.dart';
 
 /// Error codes the UI maps to localized text.
 enum AuthErrorCode { invalidPhone, invalidCode, tooManyRequests, network, unknown }
@@ -122,8 +127,102 @@ class FirebaseAuthRepository implements AuthRepository {
 
 final firebaseAuthProvider = Provider<FirebaseAuth>((_) => FirebaseAuth.instance);
 
-final authRepositoryProvider = Provider<AuthRepository>(
-    (ref) => FirebaseAuthRepository(ref.watch(firebaseAuthProvider)));
+/// Login codes by SMS through the Golaghor OTP server (server/otp-worker):
+/// the server sends the code (SMSBangladesh), checks it and returns a
+/// Firebase custom token for the user with that phone number. Everything
+/// after sign-in (uid, phone number, rules) is the same as with
+/// [FirebaseAuthRepository].
+class SmsOtpAuthRepository implements AuthRepository {
+  SmsOtpAuthRepository(this._auth, this._baseUrl, {http.Client? client})
+    : _client = client ?? http.Client();
+
+  final FirebaseAuth _auth;
+  final String _baseUrl;
+  final http.Client _client;
+
+  static const _timeout = Duration(seconds: 30);
+
+  @override
+  Stream<User?> authStateChanges() => _auth.authStateChanges();
+
+  @override
+  User? get currentUser => _auth.currentUser;
+
+  Future<Map<String, dynamic>> _post(
+    String path,
+    Map<String, String> body,
+  ) async {
+    final http.Response r;
+    try {
+      r = await _client
+          .post(
+            Uri.parse('$_baseUrl$path'),
+            headers: const {'content-type': 'application/json'},
+            body: jsonEncode(body),
+          )
+          .timeout(_timeout);
+    } on SocketException {
+      throw AuthFailure(AuthErrorCode.network, 'socket');
+    } on http.ClientException {
+      throw AuthFailure(AuthErrorCode.network, 'client');
+    } on TimeoutException {
+      throw AuthFailure(AuthErrorCode.network, 'timeout');
+    }
+    Map<String, dynamic> data = const {};
+    try {
+      data = jsonDecode(r.body) as Map<String, dynamic>;
+    } catch (_) {}
+    if (r.statusCode == 200) return data;
+    final error = '${data['error'] ?? r.statusCode}';
+    throw AuthFailure(
+      switch (error) {
+        'invalid_phone' => AuthErrorCode.invalidPhone,
+        'invalid_code' => AuthErrorCode.invalidCode,
+        'too_many' => AuthErrorCode.tooManyRequests,
+        _ => AuthErrorCode.unknown,
+      },
+      error,
+    );
+  }
+
+  /// The "verification id" is the phone number: the server keeps the code.
+  @override
+  Future<CodeSendResult> sendCode(String phoneE164, {int? resendToken}) async {
+    await _post('/otp/send', {'phone': phoneE164});
+    return CodeSent(phoneE164, null);
+  }
+
+  @override
+  Future<User> verifyCode(String verificationId, String smsCode) async {
+    final data = await _post('/otp/verify', {
+      'phone': verificationId,
+      'code': smsCode,
+    });
+    try {
+      final r = await _auth.signInWithCustomToken('${data['token']}');
+      return r.user!;
+    } on FirebaseAuthException catch (e) {
+      throw AuthFailure(
+        e.code == 'network-request-failed'
+            ? AuthErrorCode.network
+            : AuthErrorCode.unknown,
+        '${e.code}: ${e.message}',
+      );
+    }
+  }
+
+  @override
+  Future<void> signOut() => _auth.signOut();
+}
+
+/// SMS OTP server when its address is set, else Firebase phone login.
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  final auth = ref.watch(firebaseAuthProvider);
+  const server = AppSecrets.otpServerUrl;
+  return server.isEmpty
+      ? FirebaseAuthRepository(auth)
+      : SmsOtpAuthRepository(auth, server);
+});
 
 final authStateProvider = StreamProvider<User?>(
     (ref) => ref.watch(authRepositoryProvider).authStateChanges());

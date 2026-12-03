@@ -1,0 +1,14 @@
+name = "golaghor-otp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+# Only the main address is used; no per-version preview addresses.
+preview_urls = false
+
+# Storage for the codes (short-lived). Put the id that
+# `npx wrangler kv namespace create OTP` prints here.
+[[kv_namespaces]]
+binding = "OTP"
+id = "73fbb4c72f804c97bc12fd1e2835f7bd"
+
+[observability]
+enabled = true
