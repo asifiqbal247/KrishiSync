@@ -6573,4 +6573,18 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gateLoad => 'লোড নিতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get nVerifyRequest => 'নতুন পরিচয় যাচাইয়ের অনুরোধ';
+
+  @override
+  String nVerifyRequestBody(String name) {
+    return '$name কাগজ জমা দিয়েছেন। দেখে যাচাই করুন।';
+  }
+
+  @override
+  String get docSelfie => 'সেলফি';
+
+  @override
+  String get photoLoadFailed => 'ছবি আনা যায়নি। আবার চেষ্টা করতে চাপুন।';
 }

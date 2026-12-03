@@ -88,6 +88,11 @@ class NotificationsScreen extends ConsumerWidget {
         l.nVerifySentBody,
       ),
       'verify_rejected' => (l.nVerifyRejected, l.nVerifyRejectedBody),
+      // To moderators / admins: someone sent NID or business papers.
+      'verify_request' => (
+        l.nVerifyRequest,
+        l.nVerifyRequestBody(p['name'] ?? ''),
+      ),
       'doc_ok' => (
         l.nDocOk(docName(p['doc'])),
         // Export papers vs a driver's licence / vehicle papers.
@@ -177,6 +182,7 @@ class NotificationsScreen extends ConsumerWidget {
       'rescue' => Routes.rescue(id),
       'inspection' => Routes.loadReport(id),
       'trace' => Routes.trace(id),
+      'verify' => Routes.moderatorVerifyUser(id),
       _ => null,
     };
   }

@@ -11514,6 +11514,30 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'লোড নিতে আগে আপনার নাম ও ঠিকানা দিন।'**
   String get gateLoad;
+
+  /// No description provided for @nVerifyRequest.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন পরিচয় যাচাইয়ের অনুরোধ'**
+  String get nVerifyRequest;
+
+  /// No description provided for @nVerifyRequestBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'{name} কাগজ জমা দিয়েছেন। দেখে যাচাই করুন।'**
+  String nVerifyRequestBody(String name);
+
+  /// No description provided for @docSelfie.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেলফি'**
+  String get docSelfie;
+
+  /// No description provided for @photoLoadFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছবি আনা যায়নি। আবার চেষ্টা করতে চাপুন।'**
+  String get photoLoadFailed;
 }
 
 class _AppLocalizationsDelegate

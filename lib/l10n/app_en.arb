@@ -1901,5 +1901,9 @@
   "gateOrder": "Add your name and address to place an order.",
   "gateDemand": "Add your name and address to post a demand.",
   "gateContract": "Add your name and address to make a contract.",
-  "gateLoad": "Add your name and address to take a load."
+  "gateLoad": "Add your name and address to take a load.",
+  "nVerifyRequest": "New identity verification request",
+  "nVerifyRequestBody": "{name} sent papers. Check and verify.",
+  "docSelfie": "Selfie",
+  "photoLoadFailed": "Could not load the photo. Tap to try again."
 }

@@ -6581,4 +6581,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gateLoad => 'Add your name and address to take a load.';
+
+  @override
+  String get nVerifyRequest => 'New identity verification request';
+
+  @override
+  String nVerifyRequestBody(String name) {
+    return '$name sent papers. Check and verify.';
+  }
+
+  @override
+  String get docSelfie => 'Selfie';
+
+  @override
+  String get photoLoadFailed => 'Could not load the photo. Tap to try again.';
 }

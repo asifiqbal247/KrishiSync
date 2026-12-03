@@ -35,14 +35,14 @@ import 'verify_screens.dart';
 
 /// Moderator area (no Figma — built from HF components in the same theme).
 /// Nav: Home · Listings · Reports · Verify · Profile.
-class ModeratorShell extends StatefulWidget {
+class ModeratorShell extends ConsumerStatefulWidget {
   const ModeratorShell({super.key});
 
   @override
-  State<ModeratorShell> createState() => _ModeratorShellState();
+  ConsumerState<ModeratorShell> createState() => _ModeratorShellState();
 }
 
-class _ModeratorShellState extends State<ModeratorShell> {
+class _ModeratorShellState extends ConsumerState<ModeratorShell> {
   int _index = 0;
   ListingStatus _queueFilter = ListingStatus.active;
 
@@ -75,8 +75,17 @@ class _ModeratorShellState extends State<ModeratorShell> {
         items: [
           KsNavItem.svg(l.navHome, AppIcons.home),
           KsNavItem.svg(l.navListings, AppIcons.market),
-          KsNavItem.svg(l.navReports, AppIcons.alert),
-          KsNavItem.svg(l.navVerify, AppIcons.shield),
+          KsNavItem.svg(
+            l.navReports,
+            AppIcons.alert,
+            badge: ref.watch(openReportsCountProvider).value ?? 0,
+          ),
+          // People + papers waiting for a check, live.
+          KsNavItem.svg(
+            l.navVerify,
+            AppIcons.shield,
+            badge: ref.watch(pendingVerifyCountProvider) ?? 0,
+          ),
           KsNavItem.svg(l.navProfile, AppIcons.profile),
         ],
       ),

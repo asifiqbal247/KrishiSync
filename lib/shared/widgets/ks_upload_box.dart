@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/theme/app_typography.dart';
 import '../../l10n/app_localizations.dart';
+import 'ks_net_image.dart';
 
 /// HF/Switch/*-upload (e.g. 525:9623): subtle green fill, 1.2px dashed brand
 /// border, radius 14, 32px camera image + Medium 13 secondary label.
@@ -23,6 +24,7 @@ class KsUploadBox extends StatelessWidget {
     this.uploading = false,
     this.cameraSize = _camera,
     this.doneLabel,
+    this.showPreview = false,
   });
 
   static const defaultHeight = 61.4;
@@ -49,6 +51,10 @@ class KsUploadBox extends StatelessWidget {
 
   /// Text once a photo is added (default "✓ ছবি যোগ হয়েছে · …").
   final String? doneLabel;
+
+  /// Show the picked / saved photo inside the box (NID and licence photos,
+  /// so the user can check what was sent; owner's request, 2026-12-03).
+  final bool showPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +84,8 @@ class KsUploadBox extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Column(
+                  if (!(showPreview && done))
+                    Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(AppImages.cameraUpload,
@@ -89,6 +96,33 @@ class KsUploadBox extends StatelessWidget {
                                 .withColor(AppColors.textSecondary)),
                       ],
                     ),
+                  if (showPreview && done) ...[
+                    ColoredBox(
+                      color: AppColors.bgMuted,
+                      child: file != null
+                          ? Image.file(file!, fit: BoxFit.contain)
+                          : KsNetImage(url: networkUrl, fit: BoxFit.contain),
+                    ),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(
+                        width: double.infinity,
+                        color: AppColors.galleryBadge,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.label,
+                        ),
+                        child: Text(
+                          text,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.bodySmallEmphasis.normal
+                              .withColor(AppColors.textOnBrand),
+                        ),
+                      ),
+                    ),
+                  ],
                   if (uploading)
                     const ColoredBox(
                       color: AppColors.gray300,

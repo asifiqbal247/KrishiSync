@@ -47,6 +47,31 @@ class TradeRepository {
     'createdAt': FieldValue.serverTimestamp(),
   });
 
+  /// Tells every moderator and admin (e.g. a new verification request).
+  Future<void> notifyStaff({
+    required String fromUid,
+    required String type,
+    Map<String, String> params = const {},
+    String? link,
+  }) async {
+    final staff = await _db
+        .collection('users')
+        .where('role', whereIn: ['moderator', 'admin'])
+        .limit(30)
+        .get();
+    await Future.wait([
+      for (final d in staff.docs)
+        if (d.id != fromUid)
+          notify(
+            toUid: d.id,
+            fromUid: fromUid,
+            type: type,
+            params: params,
+            link: link,
+          ),
+    ]);
+  }
+
   Stream<List<AppNotification>> watchNotifications(String uid) =>
       _notifs(uid)
           .orderBy('createdAt', descending: true)

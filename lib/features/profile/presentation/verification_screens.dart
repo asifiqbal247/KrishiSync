@@ -158,6 +158,13 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
           type: 'verify_sent',
           params: {'kind': business ? 'business' : 'nid'},
         );
+        // Moderators and admins: bell item + popup that opens the review.
+        await ref.read(tradeRepositoryProvider).notifyStaff(
+          fromUid: me.uid,
+          type: 'verify_request',
+          params: {'name': me.name, 'kind': business ? 'business' : 'nid'},
+          link: 'verify:${me.uid}',
+        );
       } catch (_) {}
       if (!mounted) return;
       KsToast.show(context, business ? l.nBizVerifySent : l.nVerifySent);
@@ -189,9 +196,10 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
           )
         else
           KsUploadBox(
-          label: label,
-          file: _photos[key],
-          networkUrl: _photos[key] == null ? url : null,
+            label: label,
+            file: _photos[key],
+            networkUrl: _photos[key] == null ? url : null,
+            showPreview: true,
           // Figma 69 (updated): NID boxes 162, selfie 130; 139 licence
           // 229. Same height with a photo.
           height: switch (key) {

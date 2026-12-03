@@ -52,6 +52,11 @@ class _KsPhotoAdjustScreenState extends State<KsPhotoAdjustScreen> {
   /// Side of the saved square photo, in pixels.
   static const _outPx = 720.0;
   static const _maxZoom = 5.0;
+
+  /// A photo opens a little zoomed in, so it can be moved left-right and
+  /// up-down at once (at 1x a tall photo only moves up-down). Pinch out to
+  /// see the whole short side.
+  static const _startZoom = 1.3;
   static const _sideMargin = 48.0;
   static const _maxCircle = 360.0;
   static const _barH = 56.0;
@@ -118,11 +123,14 @@ class _KsPhotoAdjustScreenState extends State<KsPhotoAdjustScreen> {
         _imageSize = size;
         // Start centred.
         final f = _fitted(size, _circle);
-        _zoom.value = Matrix4.translationValues(
-          -(f.width - _circle) / 2,
-          -(f.height - _circle) / 2,
-          0,
-        );
+        _zoom.value = Matrix4.identity()
+          ..setTranslationRaw(
+            -(f.width * _startZoom - _circle) / 2,
+            -(f.height * _startZoom - _circle) / 2,
+            0,
+          )
+          ..setEntry(0, 0, _startZoom)
+          ..setEntry(1, 1, _startZoom);
       });
     } catch (_) {
       if (mounted) KsToast.show(context, l.errorGeneric);

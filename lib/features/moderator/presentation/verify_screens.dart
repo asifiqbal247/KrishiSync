@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ import '../../../shared/widgets/ks_button.dart';
 import '../../../shared/widgets/ks_dialogs.dart';
 import '../../../shared/widgets/ks_list_item.dart';
 import '../../../shared/widgets/ks_net_image.dart';
+import '../../chat/presentation/chat_screens.dart' show showPhoto;
 import '../../../shared/widgets/ks_states.dart';
 import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_skeleton.dart';
@@ -104,7 +106,6 @@ class VerifyReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _VerifyReviewState extends ConsumerState<VerifyReviewScreen> {
-  static const _docH = 180.0;
   bool _busy = false;
 
   Future<void> _set(AppUser u, VerificationStatus v, String modUid) async {
@@ -175,17 +176,18 @@ class _VerifyReviewState extends ConsumerState<VerifyReviewScreen> {
                 KsInfoRow(l.rowJoined, Fmt.date(context, u.createdAt!)),
             ],
           ),
-          // Uploaded documents (69 / 139).
-          for (final url in u.verificationDocs.values) ...[
-            const SizedBox(height: AppSpacing.block),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              child: SizedBox(
-                height: _docH,
-                child: KsNetImage(url: url),
-              ),
-            ),
-          ],
+          // Uploaded documents (69 / 139), always in the same order, each
+          // with its name; tap one to see it full screen.
+          for (final (key, label) in [
+            ('selfie', l.docSelfie),
+            ('nidFront', l.nidFront),
+            ('nidBack', l.nidBack),
+            ('license', l.licensePhoto),
+          ])
+            if ((u.verificationDocs[key] ?? '').isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.block),
+              _DocPhoto(label: label, url: u.verificationDocs[key]!),
+            ],
           const SizedBox(
             height: AppSpacing.block + AppSpacing.xs + AppSpacing.block,
           ),
@@ -213,6 +215,82 @@ class _VerifyReviewState extends ConsumerState<VerifyReviewScreen> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// One uploaded paper on the review page: its name, then the whole photo
+/// (not cropped) in a fixed 3:2 frame. Shows a spinner while loading and
+/// "tap to try again" when the photo cannot be fetched.
+class _DocPhoto extends StatefulWidget {
+  const _DocPhoto({required this.label, required this.url});
+  final String label;
+  final String url;
+
+  @override
+  State<_DocPhoto> createState() => _DocPhotoState();
+}
+
+class _DocPhotoState extends State<_DocPhoto> {
+  static const _ratio = 3 / 2;
+  static const _spinner = 24.0;
+  int _try = 0;
+
+  Future<void> _retry() async {
+    await CachedNetworkImage.evictFromCache(widget.url);
+    if (mounted) setState(() => _try++);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(widget.label, style: AppTypography.bodySmallEmphasis.normal),
+        const SizedBox(height: AppSpacing.label),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          child: AspectRatio(
+            aspectRatio: _ratio,
+            child: ColoredBox(
+              color: AppColors.bgMuted,
+              child: CachedNetworkImage(
+                key: ValueKey(_try),
+                imageUrl: widget.url,
+                imageBuilder: (_, image) => GestureDetector(
+                  onTap: () => showPhoto(context, widget.url),
+                  child: Image(image: image, fit: BoxFit.contain),
+                ),
+                placeholder: (_, _) => const Center(
+                  child: SizedBox.square(
+                    dimension: _spinner,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.iconBrand,
+                    ),
+                  ),
+                ),
+                errorWidget: (_, _, _) => GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _retry,
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: Text(
+                        l.photoLoadFailed,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.bodySmall.normal
+                            .withColor(AppColors.textSecondary),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
