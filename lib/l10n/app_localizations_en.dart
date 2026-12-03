@@ -6548,4 +6548,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helplineNumber => '+8801700000005';
+
+  @override
+  String get adjustPhotoTitle => 'Adjust picture';
+
+  @override
+  String get selfieTitle => 'Take a selfie';
+
+  @override
+  String get cameraDenied => 'Allow camera access';
+
+  @override
+  String get adjustHint => 'Drag to move, pinch to zoom';
+
+  @override
+  String get gateSell => 'Add your name and address to list a crop for sale.';
+
+  @override
+  String get gateCommit => 'Add your name and address to supply a demand.';
+
+  @override
+  String get gateOffer => 'Add your name and address to make a price offer.';
+
+  @override
+  String get gateOrder => 'Add your name and address to place an order.';
+
+  @override
+  String get gateDemand => 'Add your name and address to post a demand.';
+
+  @override
+  String get gateContract => 'Add your name and address to make a contract.';
+
+  @override
+  String get gateLoad => 'Add your name and address to take a load.';
 }

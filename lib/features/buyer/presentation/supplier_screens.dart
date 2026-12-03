@@ -299,8 +299,8 @@ class SupplierProfileScreen extends ConsumerWidget {
               url: u.photoUrl,
               thumbSize: KsListItem.thumbSize.round(),
               fallbackAsset: AppUi.avatarFarmer,
-              verified: u.isVerified,
             ),
+            titleVerified: u.isVerified,
             title: u.name,
             subtitle: l.supStatusLine(
               u.isVerified ? l.verifiedBadge : l.notVerified,

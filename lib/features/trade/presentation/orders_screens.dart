@@ -22,6 +22,7 @@ import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_skeleton.dart';
 import '../../auth/data/user_repository.dart';
 import '../../auth/domain/app_user.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../buyer/presentation/buyer_common.dart';
 import '../../inspection/data/inspection_repository.dart';
 import '../../inspection/presentation/inspection_screens.dart';
@@ -196,7 +197,8 @@ class _OrdersTabState extends ConsumerState<OrdersTab> {
       body: isFarmer ? l.emptyOrdersFarmerBody : l.emptyOrdersBuyerBody,
       ctaLabel: isFarmer ? l.homeSellCrop : l.emptyOrdersBuyerCta,
       onCta: isFarmer
-          ? () => context.push(Routes.farmerSell)
+          ? () =>
+            pushGated(context, Routes.farmerSell, ProfileNeed.sell)
           : () => ref.read(buyerTabProvider.notifier).go(1),
     );
   }

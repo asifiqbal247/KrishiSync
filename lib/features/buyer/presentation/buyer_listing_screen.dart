@@ -20,6 +20,7 @@ import '../../../shared/widgets/ks_cards.dart';
 import '../../../shared/widgets/ks_list_item.dart';
 import '../../../shared/widgets/ks_net_image.dart';
 import '../../../shared/widgets/ks_photo_gallery.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../farmer/presentation/listing_widgets.dart';
 import '../../../shared/widgets/ks_pill.dart';
 import '../../auth/data/user_repository.dart';
@@ -271,8 +272,11 @@ class BuyerListingScreen extends ConsumerWidget {
                             child: KsButton.secondary(
                               label: l.makeOffer,
                               compact: true,
-                              onPressed: () =>
-                                  context.push(Routes.makeOffer(x.id)),
+                              onPressed: () => pushGated(
+                                context,
+                                Routes.makeOffer(x.id),
+                                ProfileNeed.offer,
+                              ),
                             ),
                           ),
                           const SizedBox(width: AppSpacing.md),
@@ -280,8 +284,11 @@ class BuyerListingScreen extends ConsumerWidget {
                             child: KsButton(
                               label: l.placeOrder,
                               compact: true,
-                              onPressed: () =>
-                                  context.push(Routes.placeOrder(x.id)),
+                              onPressed: () => pushGated(
+                                context,
+                                Routes.placeOrder(x.id),
+                                ProfileNeed.order,
+                              ),
                             ),
                           ),
                         ],

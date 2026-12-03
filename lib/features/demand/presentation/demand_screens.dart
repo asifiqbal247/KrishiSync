@@ -341,7 +341,11 @@ class MyDemandsScreen extends ConsumerWidget {
           children: [
             KsButton(
               label: l.postDemandTitle,
-              onPressed: () => context.push(Routes.postDemand),
+              onPressed: () => pushGated(
+                context,
+                Routes.postDemand,
+                ProfileNeed.demand,
+              ),
             ),
             if (list.isEmpty) ...[
               const SizedBox(height: AppSpacing.block),
@@ -771,7 +775,7 @@ class DemandDetailsScreen extends ConsumerWidget {
     num left,
     Commit? mine,
   ) async {
-    if (!ensureProfile(context, me)) return;
+    if (!ensureProfile(context, me, ProfileNeed.commit)) return;
     final l = AppLocalizations.of(context);
     final qty = TextEditingController(
       text: mine == null ? '' : '${mine.quantityKg}',

@@ -8,10 +8,10 @@ import '../../l10n/app_localizations.dart';
 import '../services/image_storage_service.dart';
 import 'app_icon.dart';
 import 'ks_toast.dart';
-import 'photo_source_sheet.dart';
+import 'ks_photo_adjust.dart';
 
 /// Profile picture with a small camera badge (bottom-right). Tapping the
-/// picture opens camera / gallery and saves the new photo at once.
+/// picture opens the adjust-picture screen and saves the new photo at once.
 /// (No Figma for this; the badge uses the brand colour like other HF bits.)
 class KsAvatarEdit extends ConsumerStatefulWidget {
   const KsAvatarEdit({super.key, required this.uid, required this.child});
@@ -33,7 +33,7 @@ class _KsAvatarEditState extends ConsumerState<KsAvatarEdit> {
 
   Future<void> _change() async {
     final l = AppLocalizations.of(context);
-    final f = await pickPhoto(context);
+    final f = await pickProfilePhoto(context);
     if (f == null || !mounted) return;
     setState(() => _busy = true);
     try {

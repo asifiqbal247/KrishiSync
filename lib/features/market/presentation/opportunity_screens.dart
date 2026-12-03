@@ -21,6 +21,7 @@ import '../../../shared/widgets/ks_pill.dart';
 import '../../../shared/widgets/ks_skeleton.dart';
 import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../admin/data/admin_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../buyer/presentation/buyer_common.dart';
 import '../../demand/data/demand_repository.dart';
 import '../../trade/data/trade_repository.dart';
@@ -439,9 +440,9 @@ class SurplusRescueScreen extends ConsumerWidget {
           ],
           KsButton.secondary(
             label: l.rescueRelist,
-            onPressed: () => context.push(o.listingId.isEmpty
-                ? Routes.farmerSell
-                : Routes.farmerListingDetails(o.listingId)),
+            onPressed: () => o.listingId.isEmpty
+                ? pushGated(context, Routes.farmerSell, ProfileNeed.sell)
+                : context.push(Routes.farmerListingDetails(o.listingId)),
           ),
         ],
       ),

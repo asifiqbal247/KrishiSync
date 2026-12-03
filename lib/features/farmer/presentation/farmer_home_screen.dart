@@ -18,6 +18,7 @@ import '../../../shared/widgets/ks_home_header.dart';
 import '../../../shared/widgets/ks_search_bar.dart';
 import '../../auth/data/user_repository.dart';
 import '../../../shared/widgets/ks_list_item.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../trade/data/trade_repository.dart';
 import '../../trade/domain/trade_models.dart';
 import '../data/listing_repository.dart';
@@ -125,7 +126,8 @@ class FarmerHomeScreen extends ConsumerWidget {
                   icon: AppUi.glyphLeaf,
                   title: l.homeSellCrop,
                   hint: l.homeSellCropSub,
-                  onTap: () => context.push(Routes.farmerSell),
+                  onTap: () =>
+            pushGated(context, Routes.farmerSell, ProfileNeed.sell),
                 ),
               ),
               const SizedBox(width: AppSpacing.lg),

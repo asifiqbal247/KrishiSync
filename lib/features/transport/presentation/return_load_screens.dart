@@ -297,7 +297,7 @@ class _ReturnLoadsState extends ConsumerState<ReturnLoadsScreen> {
   bool _busy = false;
 
   Future<void> _accept(Delivery d, AppUser me) async {
-    if (!ensureProfile(context, me)) return;
+    if (!ensureProfile(context, me, ProfileNeed.load)) return;
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {

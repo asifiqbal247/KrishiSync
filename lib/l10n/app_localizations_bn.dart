@@ -6540,4 +6540,37 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get helplineNumber => '+8801700000005';
+
+  @override
+  String get adjustPhotoTitle => 'ছবি ঠিক করুন';
+
+  @override
+  String get selfieTitle => 'সেলফি তুলুন';
+
+  @override
+  String get cameraDenied => 'ক্যামেরার অনুমতি দিন';
+
+  @override
+  String get adjustHint => 'টেনে সরান, দুই আঙুলে বড়-ছোট করুন';
+
+  @override
+  String get gateSell => 'ফসল বিক্রির তালিকা দিতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get gateCommit => 'চাহিদায় ফসল দিতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get gateOffer => 'দরের প্রস্তাব দিতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get gateOrder => 'অর্ডার করতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get gateDemand => 'চাহিদা পোস্ট করতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get gateContract => 'চুক্তি করতে আগে আপনার নাম ও ঠিকানা দিন।';
+
+  @override
+  String get gateLoad => 'লোড নিতে আগে আপনার নাম ও ঠিকানা দিন।';
 }

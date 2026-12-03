@@ -141,7 +141,7 @@ Future<void> _addLoad(
   Delivery d,
   AppUser me,
 ) async {
-  if (!ensureProfile(context, me)) return;
+  if (!ensureProfile(context, me, ProfileNeed.load)) return;
   final l = AppLocalizations.of(context);
   try {
     await ref.read(transportRepositoryProvider).placeBid(d, me, fareOf(d));

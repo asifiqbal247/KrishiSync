@@ -3,6 +3,8 @@ import 'package:krishisync/app/router.dart';
 import 'package:krishisync/features/auth/domain/app_user.dart';
 import 'package:krishisync/features/auth/presentation/profile_gate.dart';
 import 'package:krishisync/features/transport/domain/delivery.dart';
+import 'package:krishisync/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A new user may look around; the main actions need a complete profile.
 void main() {
@@ -55,6 +57,43 @@ void main() {
       );
       expect(profileReady(withTruck), isTrue);
     });
+  });
+
+  testWidgets('an incomplete profile gets the prompt on the same page', (
+    t,
+  ) async {
+    late bool allowed;
+    await t.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: const [Locale('en')],
+        home: Builder(
+          builder: (c) => TextButton(
+            onPressed: () => allowed = ensureProfile(
+              c,
+              user(UserRole.farmer),
+              ProfileNeed.sell,
+            ),
+            child: const Text('sell'),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('sell'));
+    await t.pumpAndSettle();
+    expect(allowed, isFalse);
+    // Still on the page: the prompt sits on top of it.
+    expect(find.text('sell'), findsOneWidget);
+    expect(find.text('Complete your profile first'), findsOneWidget);
+    expect(
+      find.text('Add your name and address to list a crop for sale.'),
+      findsOneWidget,
+    );
+    expect(find.text('Complete profile'), findsOneWidget);
+    await t.tap(find.text('Later'));
+    await t.pumpAndSettle();
+    expect(find.text('Complete your profile first'), findsNothing);
   });
 
   group('Routes.needsProfile', () {

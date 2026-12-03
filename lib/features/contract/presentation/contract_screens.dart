@@ -27,6 +27,7 @@ import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../admin/data/admin_repository.dart';
 import '../../auth/data/user_repository.dart';
 import '../../auth/domain/app_user.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../buyer/presentation/buyer_common.dart';
 import '../../transport/presentation/transport_common.dart';
 import '../data/contract_repository.dart';
@@ -107,7 +108,11 @@ class _ContractsState extends ConsumerState<ContractsScreen> {
                     AppSpacing.sm, AppSpacing.screen, AppSpacing.lg),
                 child: KsButton(
                   label: l.newContractBtn,
-                  onPressed: () => context.push(Routes.newContract),
+                  onPressed: () => pushGated(
+                    context,
+                    Routes.newContract,
+                    ProfileNeed.contract,
+                  ),
                 ),
               ),
             ),

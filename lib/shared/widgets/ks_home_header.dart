@@ -118,7 +118,10 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
                         const Positioned(
                           right: _tickOffset,
                           bottom: _tickOffset,
-                          child: KsVerifiedTick(),
+                          child: KsVerifiedTick(
+                            size: KsVerifiedTick.photoSize,
+                            ring: true,
+                          ),
                         ),
                     ],
                   ),

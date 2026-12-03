@@ -11,6 +11,7 @@ import '../../../shared/widgets/ks_app_bar.dart';
 import '../../../shared/widgets/ks_button.dart';
 import '../../../shared/widgets/ks_pill.dart';
 import '../../../shared/widgets/ks_skeleton.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../data/listing_repository.dart';
 import '../domain/listing.dart';
 import 'listing_widgets.dart';
@@ -117,7 +118,8 @@ class _MyListingsScreenState extends ConsumerState<MyListingsScreen> {
               const SizedBox(height: AppSpacing.block),
               KsButton(
                 label: l.addNewCrop,
-                onPressed: () => context.push(Routes.farmerSell),
+                onPressed: () =>
+            pushGated(context, Routes.farmerSell, ProfileNeed.sell),
               ),
             ],
           ),

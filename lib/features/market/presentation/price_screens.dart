@@ -26,6 +26,7 @@ import '../../../shared/widgets/ks_transport_widgets.dart';
 import '../../admin/data/admin_repository.dart';
 import '../../auth/data/user_repository.dart';
 import '../../auth/domain/app_user.dart';
+import '../../auth/presentation/profile_gate.dart';
 
 /// "+১২%" / "−৮%" with sign.
 String pctText(BuildContext context, int pct) {
@@ -376,7 +377,8 @@ class _PriceTrendState extends ConsumerState<PriceTrendScreen> {
           if (me?.role == UserRole.farmer)
             KsButton(
                 label: l.sellAtPrice,
-                onPressed: () => context.push(Routes.farmerSell))
+                onPressed: () =>
+            pushGated(context, Routes.farmerSell, ProfileNeed.sell))
           else if (me?.role == UserRole.buyer)
             KsButton(
                 label: l.findInMarket,

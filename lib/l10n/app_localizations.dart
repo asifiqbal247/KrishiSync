@@ -11448,6 +11448,72 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'+8801700000005'**
   String get helplineNumber;
+
+  /// No description provided for @adjustPhotoTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছবি ঠিক করুন'**
+  String get adjustPhotoTitle;
+
+  /// No description provided for @selfieTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেলফি তুলুন'**
+  String get selfieTitle;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্যামেরার অনুমতি দিন'**
+  String get cameraDenied;
+
+  /// No description provided for @adjustHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'টেনে সরান, দুই আঙুলে বড়-ছোট করুন'**
+  String get adjustHint;
+
+  /// No description provided for @gateSell.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফসল বিক্রির তালিকা দিতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateSell;
+
+  /// No description provided for @gateCommit.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাহিদায় ফসল দিতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateCommit;
+
+  /// No description provided for @gateOffer.
+  ///
+  /// In bn, this message translates to:
+  /// **'দরের প্রস্তাব দিতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateOffer;
+
+  /// No description provided for @gateOrder.
+  ///
+  /// In bn, this message translates to:
+  /// **'অর্ডার করতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateOrder;
+
+  /// No description provided for @gateDemand.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাহিদা পোস্ট করতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateDemand;
+
+  /// No description provided for @gateContract.
+  ///
+  /// In bn, this message translates to:
+  /// **'চুক্তি করতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateContract;
+
+  /// No description provided for @gateLoad.
+  ///
+  /// In bn, this message translates to:
+  /// **'লোড নিতে আগে আপনার নাম ও ঠিকানা দিন।'**
+  String get gateLoad;
 }
 
 class _AppLocalizationsDelegate

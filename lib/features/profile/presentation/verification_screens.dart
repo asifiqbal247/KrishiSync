@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/formatters.dart';
+import '../../../core/theme/app_assets.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_typography.dart';
@@ -18,6 +19,8 @@ import '../../../shared/widgets/ks_blocks.dart';
 import '../../../shared/widgets/ks_button.dart';
 import '../../../shared/widgets/ks_input.dart';
 import '../../../shared/widgets/ks_list_item.dart';
+import '../../../shared/widgets/ks_net_image.dart';
+import '../../../shared/widgets/ks_photo_adjust.dart';
 import '../../../shared/widgets/ks_skeleton.dart';
 import '../../../shared/widgets/ks_toast.dart';
 import '../../../shared/widgets/ks_transport_widgets.dart';
@@ -86,8 +89,12 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
 
   Future<void> _pick(String key) async {
     FocusManager.instance.primaryFocus?.unfocus();
-    final f = await pickPhoto(context);
-    if (f != null) {
+    // The selfie must be taken now with the camera (no gallery), so the
+    // moderator compares a live face with the NID photo.
+    final f = key == 'selfie'
+        ? await takeSelfie(context)
+        : await pickPhoto(context);
+    if (f != null && mounted) {
       setState(() {
         _photos[key] = f;
         _err[key] = null;
@@ -164,10 +171,24 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
 
   Widget _box(String key, String label, AppUser me) {
     final url = me.verificationDocs[key];
+    final selfie = key == 'selfie';
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+          selfie ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
-        KsUploadBox(
+        if (selfie)
+          KsRoundPhotoField(
+            label: label,
+            size: _selfieH,
+            file: _photos[key],
+            networkImage: KsNetImage(
+              url: url,
+              fallbackAsset: AppUi.avatarNone,
+            ),
+            onTap: () => _pick(key),
+          )
+        else
+          KsUploadBox(
           label: label,
           file: _photos[key],
           networkUrl: _photos[key] == null ? url : null,
@@ -175,7 +196,6 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
           // 229. Same height with a photo.
           height: switch (key) {
             'nidFront' || 'nidBack' => _nidH,
-            'selfie' => _selfieH,
             _ => _boxH,
           },
           onTap: () => _pick(key),
@@ -195,7 +215,8 @@ class _VerificationState extends ConsumerState<VerificationScreen> {
   /// Figma 139 (updated): the licence box is 229 high.
   static const _boxH = KsUploadBox.deliveryHeight;
 
-  /// Figma 69: the two NID boxes are 162 high, the selfie box 130.
+  /// Figma 69: the two NID boxes are 162 high; the selfie is a 130 circle
+  /// (round + live camera only: owner's request, 2026-12-03).
   static const _nidH = 162.0;
   static const _selfieH = 130.0;
 

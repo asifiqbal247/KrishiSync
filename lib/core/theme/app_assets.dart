@@ -140,8 +140,11 @@ abstract final class AppUi {
   static const tileBell = '$_p/tile_bell.webp';
   static const tipClipboard = '$_p/tip_clipboard.webp';
   static const tipStar = '$_p/tip_star.webp';
-  static const avatarFarmer = '$_p/avatar_farmer.webp';
-  static const avatarBuyer = '$_p/avatar_buyer.webp';
+  /// No stock faces: until a user uploads a picture, every role shows the
+  /// same neutral "no photo" silhouette (owner's request, 2026-12-03).
+  static const avatarNone = '$_p/avatar_none.png';
+  static const avatarFarmer = avatarNone;
+  static const avatarBuyer = avatarNone;
   static const catAll = '$_p/cat_all.webp';
   static const catVegetable = '$_p/cat_vegetable.webp';
   static const catFruit = '$_p/cat_fruit.webp';
@@ -160,7 +163,7 @@ abstract final class AppUi {
   static const glyphMap = '$_p/glyph_map.webp';
   static const thumbTrip = '$_p/thumb_trip.webp';
   static const thumbLoad = '$_p/thumb_load.webp';
-  static const avatarDriver = '$_p/avatar_driver.webp';
+  static const avatarDriver = avatarNone;
   // Chat composer (66): 44px voice + send buttons.
   static const chatVoice = '$_p/chat_voice.webp';
   static const chatSend = '$_p/chat_send.webp';

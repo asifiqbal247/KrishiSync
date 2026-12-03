@@ -16,6 +16,7 @@ import '../../../shared/widgets/ks_home_header.dart';
 import '../../../shared/widgets/ks_net_image.dart';
 import '../../../shared/widgets/ks_search_bar.dart';
 import '../../auth/data/user_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../farmer/data/listing_repository.dart';
 import '../../trade/data/trade_repository.dart';
 import '../../trade/domain/trade_models.dart';
@@ -159,7 +160,8 @@ class BuyerHomeScreen extends ConsumerWidget {
                   icon: AppUi.glyphDemand,
                   title: l.actPostDemand,
                   hint: l.actPostDemandSub,
-                  onTap: () => context.push(Routes.postDemand),
+                  onTap: () =>
+                      pushGated(context, Routes.postDemand, ProfileNeed.demand),
                 ),
               ),
               const SizedBox(width: AppSpacing.lg),

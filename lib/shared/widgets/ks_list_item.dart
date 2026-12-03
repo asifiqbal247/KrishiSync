@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/theme/app_typography.dart';
 import 'app_icon.dart';
+import 'ks_verified.dart';
 
 /// HF/List Item (292:66): white card, 1px default border, radius 16, p 12,
 /// gap 12, shadow 0 4 7 rgba(31,51,31,.08); 48px thumb (radius 12);
@@ -26,7 +27,11 @@ class KsListItem extends StatelessWidget {
     this.badge,
     this.badgeColor = AppColors.bgSuccessSubtle,
     this.badgeTextColor = AppColors.textSuccess,
+    this.titleVerified = false,
   });
+
+  /// Verified badge right after the title (profile screens).
+  final bool titleVerified;
 
   /// HF/List Item / Status (319:26) badge: px 10, py 3, radius 13,
   /// Medium 13, success colours by default.
@@ -82,10 +87,21 @@ class KsListItem extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(title,
-                          style: AppTypography.labelMedium15.normal,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(title,
+                                style: AppTypography.labelMedium15.normal,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis),
+                          ),
+                          if (titleVerified) ...[
+                            const SizedBox(width: AppSpacing.xs),
+                            const KsVerifiedTick(),
+                          ],
+                        ],
+                      ),
                       if (subtitle != null) ...[
                         const SizedBox(height: AppSpacing.s2xs),
                         Text(subtitle!,

@@ -17,6 +17,7 @@ import '../../../shared/widgets/ks_dialogs.dart';
 import '../../../shared/widgets/ks_input.dart';
 import '../../../shared/widgets/ks_toast.dart';
 import '../../auth/data/user_repository.dart';
+import '../../auth/presentation/profile_gate.dart';
 import '../../buyer/presentation/buyer_common.dart';
 import '../data/trade_repository.dart';
 import '../domain/trade_models.dart';
@@ -236,8 +237,11 @@ class _NegotiateScreenState extends ConsumerState<NegotiateScreen> {
             ),
             KsButton(
               label: l.orderNowFromOffer,
-              onPressed: () =>
-                  context.push(Routes.placeOrder(o.listingId, offerId: o.id)),
+              onPressed: () => pushGated(
+                context,
+                Routes.placeOrder(o.listingId, offerId: o.id),
+                ProfileNeed.order,
+              ),
             ),
           ],
           if (!myTurn && o.status.isOpen) ...[

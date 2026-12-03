@@ -172,7 +172,7 @@ class _LoadsScreenState extends ConsumerState<LoadsScreen> {
 /// Taking a load needs a complete profile and a saved truck: otherwise the
 /// "complete your profile" message opens.
 bool ensureVehicle(BuildContext context, AppUser? me) =>
-    ensureProfile(context, me);
+    ensureProfile(context, me, ProfileNeed.load);
 
 /// 144 Load Details (Figma 292:1687).
 class LoadDetailsScreen extends ConsumerStatefulWidget {

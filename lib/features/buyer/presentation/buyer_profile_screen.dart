@@ -51,8 +51,8 @@ class BuyerProfileScreen extends ConsumerWidget {
             thumb: KsNetImage(
                 url: u.photoUrl,
                 thumbSize: KsListItem.thumbSize.round(),
-                fallbackAsset: AppUi.avatarBuyer,
-                verified: u.isVerified),
+                fallbackAsset: AppUi.avatarBuyer),
+            titleVerified: u.isVerified,
             title: u.business?['name'] ?? u.name,
             subtitle: u.isVerified ? l.verifiedBusiness : l.unverifiedBuyer,
             trailingText: u.ratingCount == 0

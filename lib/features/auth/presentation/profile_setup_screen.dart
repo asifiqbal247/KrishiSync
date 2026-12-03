@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/formatters.dart';
+import '../../../core/theme/app_assets.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_typography.dart';
@@ -16,8 +17,8 @@ import '../../../shared/widgets/ks_app_bar.dart';
 import '../../../shared/widgets/ks_button.dart';
 import '../../../shared/widgets/ks_input.dart';
 import '../../../shared/widgets/ks_toast.dart';
-import '../../../shared/widgets/ks_upload_box.dart';
-import '../../../shared/widgets/photo_source_sheet.dart';
+import '../../../shared/widgets/ks_net_image.dart';
+import '../../../shared/widgets/ks_photo_adjust.dart';
 import '../data/auth_repository.dart';
 import '../data/user_repository.dart';
 import '../domain/app_user.dart';
@@ -36,12 +37,10 @@ class ProfileSetupScreen extends ConsumerStatefulWidget {
 
 class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   final _name = TextEditingController();
-  final _nid = TextEditingController();
   final _bizName = TextEditingController();
   final _license = TextEditingController();
   final _tin = TextEditingController();
   File? _photo;
-  String? _nidError;
   UserLocation? _location;
   bool _saving = false;
   String? _nameError;
@@ -54,7 +53,6 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
     final me = ref.read(currentUserProvider).value;
     if (me != null) {
       _name.text = me.name;
-      _nid.text = me.nidNumber ?? '';
       _bizName.text = me.business?['name'] ?? '';
       _license.text = me.business?['licenseNo'] ?? '';
       _tin.text = me.business?['tin'] ?? '';
@@ -65,7 +63,6 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   @override
   void dispose() {
     _name.dispose();
-    _nid.dispose();
     _bizName.dispose();
     _license.dispose();
     _tin.dispose();
@@ -88,7 +85,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final f = await pickPhoto(context);
+    final f = await pickProfilePhoto(context);
     if (f != null) setState(() => _photo = f);
   }
 
@@ -99,19 +96,12 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       _locationError =
           (_location?.isComplete ?? false) ? null : l.commonRequired;
       _error = null;
-      final nid = Fmt.latinDigits(_nid.text.trim());
-      _nidError = nid.isEmpty || RegExp(r'^(\d{10}|\d{17})$').hasMatch(nid)
-          ? null
-          : l.errNid;
     });
-    if (_nameError != null || _locationError != null || _nidError != null) {
-      return;
-    }
+    if (_nameError != null || _locationError != null) return;
     final me = ref.read(currentUserProvider).value;
-    final nid = Fmt.latinDigits(_nid.text.trim());
-    // Editing: send NID / business info only when changed (goes back to
-    // the moderator for verification).
-    final nidChanged = nid != (me?.nidNumber ?? '');
+    // The NID number is not asked here: it goes to the moderator together
+    // with the NID photos and a live selfie from "NID verification".
+    // Editing: send business info only when changed (back to the moderator).
     final biz = {
       'name': _bizName.text.trim(),
       'licenseNo': _license.text.trim(),
@@ -137,7 +127,6 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
             name: _name.text,
             location: _location!,
             photoUrl: photoUrl,
-            nidNumber: !widget.editing || nidChanged ? nid : null,
             business: widget.editing && bizChanged ? biz : null,
           );
       if (widget.editing && mounted) {
@@ -183,13 +172,16 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
           padding: const EdgeInsets.fromLTRB(AppSpacing.screen,
               AppSpacing.contentTop, AppSpacing.screen, AppSpacing.lg),
           children: [
-            KsUploadBox(
-              label: l.profileAddPhoto,
-              file: _photo,
-              networkUrl: _photo == null
-                  ? ref.read(currentUserProvider).value?.photoUrl
-                  : null,
-              onTap: _pickPhoto,
+            Center(
+              child: KsRoundPhotoField(
+                label: l.profileAddPhoto,
+                file: _photo,
+                networkImage: KsNetImage(
+                  url: ref.read(currentUserProvider).value?.photoUrl,
+                  fallbackAsset: AppUi.avatarNone,
+                ),
+                onTap: _pickPhoto,
+              ),
             ),
             const SizedBox(height: AppSpacing.block),
             KsTextField(
@@ -221,17 +213,6 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
               value: loc?.village,
               onTap: _pickLocation,
             ),
-            if (!(widget.editing && _isBuyer)) ...[
-              const SizedBox(height: AppSpacing.block),
-              KsTextField(
-                label: l.profileNid,
-                hint: l.profileNidHint,
-                controller: _nid,
-                keyboardType: TextInputType.number,
-                maxLength: 17,
-                errorText: _nidError,
-              ),
-            ],
             // Buyer business info (same fields as 139), editable here too.
             if (widget.editing && _isBuyer) ...[
               const SizedBox(height: AppSpacing.block),

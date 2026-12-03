@@ -1890,5 +1890,16 @@
   "pmRemoveBody": "{method} will be removed from your list.",
   "pmRemoved": "Payment method removed",
   "pmChooseDefault": "Choose a new default method",
-  "helplineNumber": "+8801700000005"
+  "helplineNumber": "+8801700000005",
+  "adjustPhotoTitle": "Adjust picture",
+  "selfieTitle": "Take a selfie",
+  "cameraDenied": "Allow camera access",
+  "adjustHint": "Drag to move, pinch to zoom",
+  "gateSell": "Add your name and address to list a crop for sale.",
+  "gateCommit": "Add your name and address to supply a demand.",
+  "gateOffer": "Add your name and address to make a price offer.",
+  "gateOrder": "Add your name and address to place an order.",
+  "gateDemand": "Add your name and address to post a demand.",
+  "gateContract": "Add your name and address to make a contract.",
+  "gateLoad": "Add your name and address to take a load."
 }

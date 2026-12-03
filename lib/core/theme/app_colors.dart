@@ -177,6 +177,22 @@ abstract final class AppColors {
   /// Full-screen photo viewer backdrop (chat photos, papers).
   static const photoBackdrop = black;
 
+  /// Verified badge, in the style known from X (owner's request,
+  /// 2026-12-03; not in Figma). One token: change here to recolour.
+  static const verifiedBadge = Color(0xFF1D9BF0);
+  static const verifiedRing = white;
+  static const verifiedCheck = white;
+
+  /// "Adjust picture" screen (owner's reference, 2026-12-03; not in Figma):
+  /// dark page, grey empty circle, dark rounded sheet.
+  static const adjustBg = black;
+  static const adjustSheet = gray900;
+  static const adjustEmpty = Color(0xFF858585);
+  static const adjustTitle = Color(0xB3FFFFFF);
+  static const adjustHandle = Color(0x66FFFFFF);
+  static const adjustIcon = white;
+  static const adjustDisabled = Color(0x4DFFFFFF);
+
   /// Price / tip card border (#E0E0E0 in Figma cards).
   static const cardBorder = Color(0xFFE0E0E0);
 
