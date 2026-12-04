@@ -83,16 +83,24 @@ jobs:
           APP_SECRETS_DART_BASE64: ${{ secrets.APP_SECRETS_DART_BASE64 }}
         run: |
           umask 077
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/golaghor-release.jks"
+          # Secrets set from Windows can end with a line break (CR LF):
+          # keep only base64 characters, and cut line breaks off passwords.
+          unpack() { printf '%s' "$1" | tr -dc 'A-Za-z0-9+/=' | base64 -d > "$2"; }
+          clean() { printf '%s' "$1" | tr -d '\r\n'; }
+          unpack "$KEYSTORE_BASE64" "$RUNNER_TEMP/golaghor-release.jks"
           {
-            echo "storePassword=$KEY_STORE_PASSWORD"
-            echo "keyPassword=$KEY_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
+            echo "storePassword=$(clean "$KEY_STORE_PASSWORD")"
+            echo "keyPassword=$(clean "$KEY_PASSWORD")"
+            echo "keyAlias=$(clean "$KEY_ALIAS")"
             echo "storeFile=$RUNNER_TEMP/golaghor-release.jks"
           } > android/key.properties
-          echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
-          echo "$FIREBASE_OPTIONS_DART_BASE64" | base64 -d > lib/firebase_options.dart
-          echo "$APP_SECRETS_DART_BASE64" | base64 -d > lib/core/config/app_secrets.dart
+          unpack "$GOOGLE_SERVICES_JSON_BASE64" android/app/google-services.json
+          unpack "$FIREBASE_OPTIONS_DART_BASE64" lib/firebase_options.dart
+          unpack "$APP_SECRETS_DART_BASE64" lib/core/config/app_secrets.dart
+          test -s "$RUNNER_TEMP/golaghor-release.jks"
+          test -s android/app/google-services.json
+          test -s lib/firebase_options.dart
+          test -s lib/core/config/app_secrets.dart
 
       - uses: actions/setup-java@v4
         if: steps.ver.outputs.skip == 'false'
