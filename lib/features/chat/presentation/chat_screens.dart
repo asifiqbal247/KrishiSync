@@ -52,12 +52,17 @@ Future<void> openChatWith(
 ) async {
   final l = AppLocalizations.of(context);
   final me = ref.read(currentUserProvider).value;
-  final other = await ref.read(userByIdProvider(otherUid).future);
-  if (me == null || other == null || !context.mounted) return;
   try {
+    final other = await fetchUser(ref, otherUid);
+    if (!context.mounted) return;
+    if (me == null || other == null) {
+      KsToast.show(context, l.errorGeneric);
+      return;
+    }
     final id = await ref.read(chatRepositoryProvider).open(me, other);
     if (context.mounted) context.push(Routes.chat(id));
   } catch (_) {
+    // No internet, no permission, or the profile did not load in time.
     if (context.mounted) KsToast.show(context, l.errorGeneric);
   }
 }

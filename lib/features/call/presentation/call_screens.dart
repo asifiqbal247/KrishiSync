@@ -52,7 +52,7 @@ Future<void> startCall(
     KsToast.comingSoon(context);
     return;
   }
-  final peer = await ref.read(userByIdProvider(peerUid).future);
+  final peer = await fetchUser(ref, peerUid);
   if (peer == null || !context.mounted) return;
   KsToast.show(context, l.callingToast(peer.name));
   if (!await Permission.microphone.request().isGranted) {
@@ -108,7 +108,8 @@ class _CallScreenState extends ConsumerState<CallScreen> {
   }
 
   Future<void> _start() async {
-    final c = await ref.read(callProvider(_id).future);
+    // Not callProvider(...).future: it hangs while nobody watches it.
+    final c = await ref.read(callRepositoryProvider).watch(_id).first;
     if (!mounted || c == null) return;
     _camOn = c.video && await Permission.camera.isGranted;
     _speaker = c.video;
@@ -213,7 +214,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     _logged = true;
     try {
       final me = ref.read(currentUserProvider).value;
-      final peer = await ref.read(userByIdProvider(c.calleeId).future);
+      final peer = await fetchUser(ref, c.calleeId);
       if (me == null || peer == null) return;
       final chats = ref.read(chatRepositoryProvider);
       final chatId = await chats.open(me, peer);
@@ -254,7 +255,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     if (c == null || me == null || _redialing) return;
     setState(() => _redialing = true);
     try {
-      final peer = await ref.read(userByIdProvider(c.calleeId).future);
+      final peer = await fetchUser(ref, c.calleeId);
       if (peer == null) throw StateError('peer');
       final id = await ref
           .read(callRepositoryProvider)

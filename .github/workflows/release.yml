@@ -1,0 +1,163 @@
+# Builds the signed Golaghor APK and publishes a GitHub Release.
+#
+# Starts by itself when the version in pubspec.yaml changes on main
+# (e.g. 1.0.9+10 -> 1.0.10+11). It can also be started by hand:
+# GitHub -> Actions -> Release APK -> Run workflow.
+# A version that already has a release (tag v<version>) is skipped.
+#
+# Needs these repository secrets (see docs/RELEASE.md, tools/set_release_secrets.ps1):
+#   KEYSTORE_BASE64, KEY_STORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS,
+#   GOOGLE_SERVICES_JSON_BASE64, FIREBASE_OPTIONS_DART_BASE64,
+#   APP_SECRETS_DART_BASE64
+name: Release APK
+
+on:
+  push:
+    branches: [main]
+    paths: [pubspec.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apk
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the version
+        id: ver
+        run: |
+          full=$(grep -m1 '^version:' pubspec.yaml | sed 's/^version:[[:space:]]*//' | tr -d '\r')
+          name=${full%%+*}
+          code=${full##*+}
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$name" >/dev/null; then
+            echo "Version $name is already released: nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Releasing $name (build $code)."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the secrets are set
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          FIREBASE_OPTIONS_DART_BASE64: ${{ secrets.FIREBASE_OPTIONS_DART_BASE64 }}
+          APP_SECRETS_DART_BASE64: ${{ secrets.APP_SECRETS_DART_BASE64 }}
+        run: |
+          missing=0
+          for n in KEYSTORE_BASE64 KEY_STORE_PASSWORD KEY_PASSWORD KEY_ALIAS \
+                   GOOGLE_SERVICES_JSON_BASE64 FIREBASE_OPTIONS_DART_BASE64 \
+                   APP_SECRETS_DART_BASE64; do
+            if [ -z "${!n}" ]; then echo "::error::Secret $n is not set"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Put the private files in place
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          FIREBASE_OPTIONS_DART_BASE64: ${{ secrets.FIREBASE_OPTIONS_DART_BASE64 }}
+          APP_SECRETS_DART_BASE64: ${{ secrets.APP_SECRETS_DART_BASE64 }}
+        run: |
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/golaghor-release.jks"
+          {
+            echo "storePassword=$KEY_STORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=$RUNNER_TEMP/golaghor-release.jks"
+          } > android/key.properties
+          echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+          echo "$FIREBASE_OPTIONS_DART_BASE64" | base64 -d > lib/firebase_options.dart
+          echo "$APP_SECRETS_DART_BASE64" | base64 -d > lib/core/config/app_secrets.dart
+
+      - uses: actions/setup-java@v4
+        if: steps.ver.outputs.skip == 'false'
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        if: steps.ver.outputs.skip == 'false'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        if: steps.ver.outputs.skip == 'false'
+        run: flutter pub get
+
+      # A release with a failing check or test is never published.
+      - name: Analyze
+        if: steps.ver.outputs.skip == 'false'
+        run: flutter analyze
+
+      - name: Unit tests
+        if: steps.ver.outputs.skip == 'false'
+        run: flutter test
+
+      - name: Build the APK
+        if: steps.ver.outputs.skip == 'false'
+        run: |
+          flutter build apk --release --split-per-abi --target-platform android-arm64
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
+             "golaghor-${{ steps.ver.outputs.name }}.apk"
+
+      - name: Check the signing key
+        if: steps.ver.outputs.skip == 'false'
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          sha=$("$apksigner" verify --print-certs "golaghor-${{ steps.ver.outputs.name }}.apk" \
+                | grep -i 'SHA-1' | head -1 | awk '{print $NF}')
+          echo "Signed with SHA-1 $sha"
+          # The Golaghor release key (docs/RELEASE.md). Any other key cannot
+          # update the installed app.
+          test "$sha" = "d072ae48dfbdaaccb8b342c97d0b2767f2e959a4"
+
+      - name: Publish the release
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=${{ steps.ver.outputs.name }}
+          code=${{ steps.ver.outputs.code }}
+          {
+            git log -1 --pretty=%B | sed '/^Co-Authored-By:/d'
+            echo
+            echo "Build number (latestVersionCode): $code"
+          } > notes.txt
+          gh release create "v$name" "golaghor-$name.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Golaghor $name" \
+            --notes-file notes.txt
+
+      - name: Remove the private files
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/golaghor-release.jks" android/key.properties \
+                android/app/google-services.json lib/firebase_options.dart \
+                lib/core/config/app_secrets.dart

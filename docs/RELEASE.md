@@ -21,7 +21,45 @@ Release key fingerprints (already needed in Firebase for login OTP):
 A release build stops with an error if `key.properties` is missing, so a wrong
 key is never used by accident.
 
-## Steps for every new release
+## Release pipeline (GitHub Actions) — the normal way
+
+`.github/workflows/release.yml` builds and publishes the APK on GitHub's
+servers, so no laptop build is needed.
+
+**To release:** change `version:` in `pubspec.yaml` (e.g. `1.0.9+10` →
+`1.0.10+11`), commit, push to `main`. The pipeline starts by itself:
+
+1. reads the version; stops if `v<version>` is already released;
+2. puts the private files in place from the repository secrets;
+3. runs `flutter analyze` and `flutter test` (a failure stops the release);
+4. builds the signed arm64 APK and checks it has the Golaghor release key;
+5. publishes the GitHub Release `v<version>` with `golaghor-<version>.apk`
+   (notes = the last commit message + the build number).
+
+Watch it: GitHub → **Actions** → *Release APK* (about 15–25 minutes). It can
+also be started by hand there with **Run workflow**.
+
+After it finishes, do step 5 of the manual list below (Firestore
+`appConfig/android`), so phones are told about the update.
+
+### Secrets (set once)
+
+The pipeline needs the files that are not in git. On the laptop that has
+them, with `gh` signed in:
+
+```
+cd D:\Project\GolaGhor
+powershell -ExecutionPolicy Bypass -File tools\set_release_secrets.ps1
+```
+
+It sends: the release key and its passwords (from `android/key.properties`),
+`google-services.json`, `firebase_options.dart` and `app_secrets.dart`.
+Run it again when one of these files changes. GitHub keeps secrets
+encrypted; they cannot be read back, and they are not given to pull requests
+from forks. Anyone who can push to this repository can use them in a
+workflow, so keep push access to trusted people.
+
+## Steps for every new release (by hand, if the pipeline cannot be used)
 
 1. **Bump the version** in `pubspec.yaml`, e.g. `version: 1.0.1+2` → `1.0.2+3`.
    The number after `+` (the build number) must go up by 1 every time.

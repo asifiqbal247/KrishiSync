@@ -205,6 +205,16 @@ final currentUserProvider = StreamProvider<AppUser?>((ref) {
 final userByIdProvider = StreamProvider.family<AppUser?, String>(
     (ref, uid) => ref.watch(userRepositoryProvider).watchUser(uid));
 
+/// One read of a user's profile, for a button handler (open a chat, start
+/// a call). Do NOT await `userByIdProvider(uid).future` there: when no
+/// screen is watching that provider Riverpod keeps its stream paused, the
+/// future never completes and the button seems to do nothing.
+Future<AppUser?> fetchUser(WidgetRef ref, String uid) => ref
+    .read(userRepositoryProvider)
+    .watchUser(uid)
+    .first
+    .timeout(const Duration(seconds: 15));
+
 /// Top suppliers on Buyer Home: farmers by rating.
 final topFarmersProvider = StreamProvider<List<AppUser>>((ref) => ref
     .watch(firestoreProvider)

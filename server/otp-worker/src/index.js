@@ -102,7 +102,49 @@ async function sendSms(env, phone, code) {
   } catch (_) {}
   // response_code 100 = sent (API document).
   const ok = r.ok && body && Number(body.success) === 1;
-  return { ok, code: body?.response_code ?? r.status };
+  return {
+    ok,
+    code: body?.response_code ?? `http ${r.status}`,
+    message: String(body?.message ?? ''),
+  };
+}
+
+/**
+ * Self-check for setup problems. Sends no SMS and shows no secret: only
+ * whether the SMS login is accepted and whether the Firebase key works.
+ */
+async function health(env) {
+  const out = { sms: 'not_set', firebase: 'not_set' };
+  if (env.SMS_USER && env.SMS_PASSWORD) {
+    try {
+      const u = new URL(SMS_URL.replace(/\/otp$/, '/balance'));
+      u.searchParams.set('user', env.SMS_USER);
+      u.searchParams.set('password', env.SMS_PASSWORD);
+      const r = await fetch(u);
+      const j = await r.json().catch(() => null);
+      // 110 = balance available, 105 = wrong user / password, 106 = no credit.
+      out.sms = j?.response_code ?? `http ${r.status}`;
+    } catch (e) {
+      out.sms = 'unreachable';
+    }
+  }
+  if (env.FIREBASE_SERVICE_ACCOUNT) {
+    let sa = null;
+    try {
+      sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
+    } catch (_) {
+      out.firebase = 'key_is_not_json';
+    }
+    if (sa) {
+      try {
+        await accessToken(sa);
+        out.firebase = 'ok';
+      } catch (e) {
+        out.firebase = `key_rejected: ${e?.message ?? e}`;
+      }
+    }
+  }
+  return json(out);
 }
 
 async function send(request, env) {
@@ -131,7 +173,7 @@ async function send(request, env) {
   const sms = await sendSms(env, phone, code);
   if (!sms.ok) {
     await env.OTP.delete(`otp:${phone}`);
-    console.log(`sms failed, code ${sms.code}`);
+    console.log(`sms failed, code ${sms.code} ${sms.message}`);
     return fail('sms_failed', 502);
   }
   return json({ ok: true });
@@ -270,6 +312,7 @@ export default {
       if (request.method === 'POST' && pathname === '/otp/send') return await send(request, env);
       if (request.method === 'POST' && pathname === '/otp/verify') return await verify(request, env);
       if (request.method === 'GET' && pathname === '/') return json({ ok: true });
+      if (request.method === 'GET' && pathname === '/health') return await health(env);
       return fail('not_found', 404);
     } catch (e) {
       console.log(`error: ${e?.message ?? e}`);
