@@ -83,10 +83,11 @@ jobs:
           APP_SECRETS_DART_BASE64: ${{ secrets.APP_SECRETS_DART_BASE64 }}
         run: |
           umask 077
-          # Secrets set from Windows can end with a line break (CR LF):
+          # Secrets set from Windows PowerShell can start with a hidden mark
+          # (UTF-8 BOM) and end with a line break (CR LF):
           # keep only base64 characters, and cut line breaks off passwords.
           unpack() { printf '%s' "$1" | tr -dc 'A-Za-z0-9+/=' | base64 -d > "$2"; }
-          clean() { printf '%s' "$1" | tr -d '\r\n'; }
+          clean() { printf '%s' "$1" | sed 's/^\xEF\xBB\xBF//' | tr -d '\r\n'; }
           unpack "$KEYSTORE_BASE64" "$RUNNER_TEMP/golaghor-release.jks"
           {
             echo "storePassword=$(clean "$KEY_STORE_PASSWORD")"

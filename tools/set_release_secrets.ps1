@@ -9,6 +9,8 @@
 # or written to disk; GitHub stores secrets encrypted and never shows them.
 
 $ErrorActionPreference = 'Stop'
+# Text piped to gh must not start with a byte-order mark.
+$OutputEncoding = New-Object System.Text.UTF8Encoding $false
 $repo = 'asifiqbal247/KrishiSync'
 $root = Split-Path -Parent $PSScriptRoot
 
