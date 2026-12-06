@@ -13,7 +13,10 @@ import 'app_icon.dart';
 import 'ks_verified.dart';
 
 /// HF/Home Header (292:37): h 76, px 16, gap 10. Greeting Regular 14, name
-/// Bold 20, 40px subtle circles with 20px brand bell / chat, 40px avatar.
+/// Bold 20, 20px brand bell / chat in 40px tap areas, 40px avatar.
+/// Farmer Home (292:2171, owner's Figma edit 2026-12-07): the header sits on
+/// the page colour and the bell / chat have no circle behind them. Used for
+/// every role's home so the headers stay alike.
 class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
   const KsHomeHeader({
     super.key,
@@ -62,7 +65,7 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Material(
-      color: AppColors.bgCard,
+      color: AppColors.bgPage,
       child: SafeArea(
         bottom: false,
         child: SizedBox(
@@ -161,7 +164,7 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
                       color: AppColors.countBadge,
                       borderRadius: BorderRadius.circular(AppRadius.full),
                       border: Border.all(
-                        color: AppColors.countBadgeRing,
+                        color: AppColors.bgPage,
                         width: _badgeRing,
                       ),
                     ),
@@ -180,7 +183,7 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
       );
 
   Widget _circleIcon(String asset, VoidCallback onTap) => Material(
-        color: AppColors.bgSubtle,
+        type: MaterialType.transparency,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),

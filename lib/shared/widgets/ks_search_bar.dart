@@ -8,7 +8,7 @@ import 'app_icon.dart';
 import 'voice_search_sheet.dart';
 
 /// HF/Search Bar (292:59): surface fill, radius 16, h 48, pl 16 pr 8, gap 8,
-/// 20px search icon (border/strong), Regular 14 text, 32px white mic circle
+/// 20px search icon (border/default, Figma 2026-12-07), Regular 14 text, 32px white mic circle
 /// with 16px brand mic. The mic does voice search (V1): the words are typed
 /// into the field (cursor at the end, keyboard open) so the user can edit
 /// them and then press search. A button-style bar passes them to [onVoice]
@@ -104,7 +104,7 @@ class _KsSearchBarState extends State<KsSearchBar> {
           const AppIcon(
             AppIcons.search,
             size: _searchIcon,
-            color: AppColors.borderStrong,
+            color: AppColors.borderDefault,
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
