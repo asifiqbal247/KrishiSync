@@ -107,7 +107,7 @@ class _Option extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadius.lg);
     return Material(
-      color: AppColors.bgPage,
+      color: AppColors.bgCard,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
         side: const BorderSide(color: AppColors.cardBorder),

@@ -37,7 +37,7 @@ class KsAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: onImage ? AppColors.whiteTransparent : AppColors.bgPage,
+      color: onImage ? AppColors.whiteTransparent : AppColors.bgCard,
       child: SafeArea(
         bottom: false,
         child: SizedBox(

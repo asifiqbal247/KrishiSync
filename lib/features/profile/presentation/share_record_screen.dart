@@ -145,7 +145,7 @@ class _ShareRecordState extends ConsumerState<ShareRecordScreen> {
           vertical: AppSpacing.sm,
         ),
         decoration: BoxDecoration(
-          color: AppColors.bgPage,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(AppRadius.statTile),
         ),
         child: Column(
@@ -280,7 +280,7 @@ class _ShareRecordState extends ConsumerState<ShareRecordScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(AppRadius.md),
                       child: Container(
-                        color: AppColors.bgPage,
+                        color: AppColors.bgCard,
                         child: QrImageView(
                           data: summary,
                           size: _qr,

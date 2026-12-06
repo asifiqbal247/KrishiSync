@@ -134,7 +134,7 @@ class _KsSearchBarState extends State<KsSearchBar> {
           ),
           const SizedBox(width: AppSpacing.sm),
           Material(
-            color: AppColors.bgPage,
+            color: AppColors.bgCard,
             shape: const CircleBorder(),
             child: InkWell(
               customBorder: const CircleBorder(),

@@ -36,7 +36,7 @@ class KsPageDots extends StatelessWidget {
                   width: _h,
                   height: _h,
                   decoration: BoxDecoration(
-                    color: AppColors.bgPage,
+                    color: AppColors.bgCard,
                     borderRadius: BorderRadius.circular(_r),
                     border: Border.all(color: AppColors.borderStrong, width: 2),
                   ),

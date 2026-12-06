@@ -441,7 +441,7 @@ class KsRoundPhotoField extends StatelessWidget {
                           color: AppColors.bgBrand,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.bgPage,
+                            color: AppColors.bgCard,
                             width: _ring,
                           ),
                         ),

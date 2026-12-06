@@ -240,7 +240,7 @@ class BuyerListingScreen extends ConsumerWidget {
                         AppSpacing.md + MediaQuery.of(context).padding.bottom,
                       ),
                       decoration: const BoxDecoration(
-                        color: AppColors.bgPage,
+                        color: AppColors.bgCard,
                         border: Border(
                           top: BorderSide(color: AppColors.borderDefault),
                         ),

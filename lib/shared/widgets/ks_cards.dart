@@ -41,7 +41,7 @@ class KsMiniCard extends StatelessWidget {
         width: width,
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: AppColors.bgPage,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppColors.cardBorder),
         ),

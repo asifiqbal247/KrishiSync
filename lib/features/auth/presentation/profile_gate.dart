@@ -67,7 +67,7 @@ Future<void> showProfilePrompt(
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.bgPage,
+    backgroundColor: AppColors.bgCard,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.x2l)),
     ),
@@ -149,7 +149,7 @@ class CompleteProfileScreen extends ConsumerWidget {
     final me = ref.watch(currentUserProvider).value;
     final vehicleOnly = me != null && me.profileComplete;
     return Scaffold(
-      backgroundColor: AppColors.bgPage,
+      backgroundColor: AppColors.bgCard,
       appBar: KsAppBar(
         title: vehicleOnly ? l.vehicleTitle : l.profileGateCta,
       ),

@@ -77,7 +77,7 @@ class KsBottomNav extends StatelessWidget {
       height: AppSizes.bottomNavHeight + bottomInset,
       padding: EdgeInsets.only(bottom: AppSpacing.sm + bottomInset),
       decoration: const BoxDecoration(
-        color: AppColors.bgPage,
+        color: AppColors.bgCard,
         border: Border(top: BorderSide(color: AppColors.borderDefault)),
       ),
       child: Row(
@@ -171,7 +171,7 @@ class KsBottomNav extends StatelessWidget {
                   color: AppColors.bgBrand,
                   shape: BoxShape.circle,
                   border: Border.all(
-                      color: AppColors.bgPage, width: _fabBorder),
+                      color: AppColors.bgCard, width: _fabBorder),
                 ),
                 child: fabIcon ??
                     Text('+',

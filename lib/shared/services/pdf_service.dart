@@ -38,7 +38,7 @@ class PdfService {
     final l = AppLocalizations.of(context);
     final key = GlobalKey();
     final page = Material(
-      color: AppColors.bgPage,
+      color: AppColors.bgCard,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.screen),
         child: Column(

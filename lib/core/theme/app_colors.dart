@@ -38,7 +38,11 @@ abstract final class AppColors {
   static const gray900 = Color(0xFF1F1F1F);
 
   // ---- Semantic: backgrounds ----
-  static const bgPage = white;
+  // Page background: light gray, so white cards and bars stand out.
+  // (Owner's experiment, 2026-12-07; not in Figma. To undo: set to white.)
+  static const bgPage = Color(0xFFF5F5F5);
+  // Cards, bars, sheets, dialogs and inputs that sit on the page.
+  static const bgCard = white;
   static const bgSurface = green50;
   static const bgSubtle = green50;
   static const bgMuted = gray100;
@@ -128,7 +132,7 @@ abstract final class AppColors {
   /// it): red circle, white number, page-coloured ring.
   static const countBadge = red500;
   static const countBadgeText = white;
-  static const countBadgeRing = bgPage;
+  static const countBadgeRing = bgCard;
 
   /// Voice message player (not in Figma; Messenger-like). On my green
   /// bubble: white parts; on the other person's grey bubble: brand parts.

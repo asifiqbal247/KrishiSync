@@ -60,7 +60,7 @@ class KsListItem extends StatelessWidget {
         boxShadow: AppShadows.card,
       ),
       child: Material(
-        color: highlighted ? AppColors.bgSurface : AppColors.bgPage,
+        color: highlighted ? AppColors.bgSurface : AppColors.bgCard,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
           side: BorderSide(

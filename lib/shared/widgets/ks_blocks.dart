@@ -152,7 +152,7 @@ class KsActionTile extends StatelessWidget {
         boxShadow: primary ? AppShadows.brandTile : AppShadows.tile,
       ),
       child: Material(
-        color: primary ? AppColors.bgBrand : AppColors.bgPage,
+        color: primary ? AppColors.bgBrand : AppColors.bgCard,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
           side: primary
@@ -175,7 +175,7 @@ class KsActionTile extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color:
-                            primary ? AppColors.bgPage : AppColors.bgSubtle,
+                            primary ? AppColors.bgCard : AppColors.bgSubtle,
                         borderRadius:
                             BorderRadius.circular(AppRadius.actionIcon),
                       ),
@@ -321,7 +321,7 @@ Future<void> showKsSuccessModal(
         width: AppSizes.modalWidth,
         padding: const EdgeInsets.all(AppSpacing.s2xl),
         decoration: BoxDecoration(
-          color: AppColors.bgPage,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(AppRadius.modal),
           boxShadow: AppShadows.modal,
         ),

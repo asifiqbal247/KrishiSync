@@ -45,7 +45,7 @@ class KsOptionCard extends StatelessWidget {
       selected: selected,
       button: true,
       child: Material(
-        color: AppColors.bgPage,
+        color: AppColors.bgCard,
         borderRadius: radius,
         child: InkWell(
           onTap: onTap,

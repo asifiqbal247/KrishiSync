@@ -196,7 +196,7 @@ class _TraceState extends ConsumerState<TraceScreen> {
                     const SizedBox(height: AppSpacing.block),
                     Center(
                       child: ColoredBox(
-                        color: AppColors.bgPage,
+                        color: AppColors.bgCard,
                         child: QrImageView(data: summary, size: _qr),
                       ),
                     ),
@@ -230,7 +230,7 @@ class _TraceState extends ConsumerState<TraceScreen> {
               Text(l.traceTitle, style: AppTypography.headingBold20.normal),
               const SizedBox(height: AppSpacing.block),
               ColoredBox(
-                color: AppColors.bgPage,
+                color: AppColors.bgCard,
                 child: QrImageView(data: summary, size: _qr),
               ),
               const SizedBox(height: AppSpacing.sm),

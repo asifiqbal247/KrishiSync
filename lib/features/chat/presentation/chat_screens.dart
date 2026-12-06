@@ -1512,7 +1512,7 @@ class _DeletedBubble extends StatelessWidget {
         vertical: AppSpacing.x10,
       ),
       decoration: BoxDecoration(
-        color: AppColors.bgPage,
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.borderDefault),
       ),

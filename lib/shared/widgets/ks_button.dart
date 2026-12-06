@@ -156,7 +156,7 @@ class KsButton extends StatelessWidget {
   /// Button/Secondary (315:32): subtle fill, 1.5px brand border, no shadow.
   /// Button/Outline (315:50): white, 1.5px brand border, shadow
   /// 0 2 3 rgba(31,31,31,.06), brand SemiBold 16.
-  Widget _outline({Color fill = AppColors.bgPage, bool shadow = true}) {
+  Widget _outline({Color fill = AppColors.bgCard, bool shadow = true}) {
     final fg = _enabled ? AppColors.textBrand : AppColors.textDisabled;
     final radius = BorderRadius.circular(AppRadius.button);
     return Container(

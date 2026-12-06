@@ -22,7 +22,7 @@ abstract final class AppTheme {
         tertiary: AppColors.bgAccent,
         error: AppColors.bgError,
         onError: AppColors.white,
-        surface: AppColors.bgPage,
+        surface: AppColors.bgCard,
         onSurface: AppColors.textPrimary,
         outline: AppColors.borderDefault,
       ),
@@ -44,14 +44,14 @@ abstract final class AppTheme {
         labelSmall: AppTypography.labelSmall,
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.bgPage,
-        surfaceTintColor: AppColors.bgPage,
+        backgroundColor: AppColors.bgCard,
+        surfaceTintColor: AppColors.bgCard,
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: AppColors.textPrimary,
         titleTextStyle: AppTypography.h3.normal,
         systemOverlayStyle: SystemUiOverlayStyle.dark.copyWith(
-          statusBarColor: AppColors.bgPage.withValues(alpha: 0),
+          statusBarColor: AppColors.bgCard.withValues(alpha: 0),
         ),
       ),
       dividerTheme: const DividerThemeData(
@@ -68,16 +68,16 @@ abstract final class AppTheme {
         selectionColor: AppColors.green200,
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.bgPage,
-        surfaceTintColor: AppColors.bgPage,
+        backgroundColor: AppColors.bgCard,
+        surfaceTintColor: AppColors.bgCard,
         shape: RoundedRectangleBorder(
           borderRadius:
               BorderRadius.vertical(top: Radius.circular(AppRadius.x2l)),
         ),
       ),
       dialogTheme: const DialogThemeData(
-        backgroundColor: AppColors.bgPage,
-        surfaceTintColor: AppColors.bgPage,
+        backgroundColor: AppColors.bgCard,
+        surfaceTintColor: AppColors.bgCard,
       ),
     );
   }

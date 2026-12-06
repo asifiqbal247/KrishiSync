@@ -62,7 +62,7 @@ class KsHomeHeader extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Material(
-      color: AppColors.bgPage,
+      color: AppColors.bgCard,
       child: SafeArea(
         bottom: false,
         child: SizedBox(

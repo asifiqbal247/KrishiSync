@@ -8,6 +8,8 @@
 # Needs: gh (signed in with access to the repository). Nothing is printed
 # or written to disk; GitHub stores secrets encrypted and never shows them.
 
+param([string]$FirebaseKey = '')
+
 $ErrorActionPreference = 'Stop'
 # Text piped to gh must not start with a byte-order mark.
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false
@@ -43,5 +45,13 @@ Set-Secret 'KEY_ALIAS' $props['keyAlias']
 Set-Secret 'GOOGLE_SERVICES_JSON_BASE64' (Get-Base64 (Join-Path $root 'android\app\google-services.json'))
 Set-Secret 'FIREBASE_OPTIONS_DART_BASE64' (Get-Base64 (Join-Path $root 'lib\firebase_options.dart'))
 Set-Secret 'APP_SECRETS_DART_BASE64' (Get-Base64 (Join-Path $root 'lib\core\config\app_secrets.dart'))
+
+# Optional: the Firebase service-account key, so the pipeline can also
+# update Firestore appConfig/android (phones are told about the release).
+# This key can read and write the whole Firebase project.
+#   ... -File tools\set_release_secrets.ps1 -FirebaseKey D:\path\key.json
+if ($FirebaseKey) {
+  Set-Secret 'FIREBASE_SERVICE_ACCOUNT_BASE64' (Get-Base64 $FirebaseKey)
+}
 
 Write-Host 'Done. Check: gh secret list --repo' $repo

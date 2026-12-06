@@ -9,6 +9,8 @@
 #   KEYSTORE_BASE64, KEY_STORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS,
 #   GOOGLE_SERVICES_JSON_BASE64, FIREBASE_OPTIONS_DART_BASE64,
 #   APP_SECRETS_DART_BASE64
+# Optional: FIREBASE_SERVICE_ACCOUNT_BASE64 (then Firestore appConfig/android
+# is updated too, so phones are told about the release).
 name: Release APK
 
 on:
@@ -154,15 +156,33 @@ jobs:
         run: |
           name=${{ steps.ver.outputs.name }}
           code=${{ steps.ver.outputs.code }}
+          # "What is new" comes from release-notes.json (English + Bangla).
           {
-            git log -1 --pretty=%B | sed '/^Co-Authored-By:/d'
+            jq -r '.en // ""' release-notes.json
             echo
-            echo "Build number (latestVersionCode): $code"
+            jq -r '.bn // ""' release-notes.json
+            echo
+            echo "Build number: $code"
           } > notes.txt
           gh release create "v$name" "golaghor-$name.apk" \
             --target "$GITHUB_SHA" \
             --title "Golaghor $name" \
             --notes-file notes.txt
+
+      # Phones learn about the update from Firestore appConfig/android.
+      # Skipped when the secret is not set or release-notes.json says
+      # "announce": false (then update Firestore by hand, docs/RELEASE.md).
+      - name: Tell phones about the update
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BASE64 }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT_BASE64 is not set: update Firestore appConfig/android by hand."
+            exit 0
+          fi
+          name=${{ steps.ver.outputs.name }}
+          node tools/publish_app_config.mjs "$name" "${{ steps.ver.outputs.code }}"             "https://github.com/${{ github.repository }}/releases/download/v$name/golaghor-$name.apk"
 
       - name: Remove the private files
         if: always()

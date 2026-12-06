@@ -128,7 +128,7 @@ class _RouteMapState extends ConsumerState<RouteMapScreen> {
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: on ? AppColors.bgSubtle : AppColors.bgPage,
+              color: on ? AppColors.bgSubtle : AppColors.bgCard,
               borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(
                 color: on ? AppColors.borderBrand : AppColors.borderDefault,

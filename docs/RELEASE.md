@@ -27,20 +27,27 @@ key is never used by accident.
 servers, so no laptop build is needed.
 
 **To release:** change `version:` in `pubspec.yaml` (e.g. `1.0.9+10` →
-`1.0.10+11`), commit, push to `main`. The pipeline starts by itself:
+`1.0.10+11`), write what is new in `release-notes.json` (`en` and `bn`),
+commit, push to `main`. The pipeline starts by itself:
 
 1. reads the version; stops if `v<version>` is already released;
 2. puts the private files in place from the repository secrets;
 3. runs `flutter analyze` and `flutter test` (a failure stops the release);
 4. builds the signed arm64 APK and checks it has the Golaghor release key;
 5. publishes the GitHub Release `v<version>` with `golaghor-<version>.apk`
-   (notes = the last commit message + the build number).
+   (notes = `release-notes.json`);
+6. updates Firestore `appConfig/android` (`latestVersionCode`,
+   `latestVersionName`, `apkUrl`, `changelogBn`, `changelogEn`), so phones
+   show the update dialog. `minVersionCode` is never changed by the pipeline.
+   Step 6 needs the secret `FIREBASE_SERVICE_ACCOUNT_BASE64`; without it, or
+   with `"announce": false` in `release-notes.json`, it is skipped.
 
 Watch it: GitHub → **Actions** → *Release APK* (about 15–25 minutes). It can
 also be started by hand there with **Run workflow**.
 
-After it finishes, do step 5 of the manual list below (Firestore
-`appConfig/android`), so phones are told about the update.
+To release to GitHub first and tell phones later (e.g. to try the APK on
+one phone): set `"announce": false`, and when ready do step 5 of the manual
+list below by hand.
 
 ### Secrets (set once)
 
@@ -54,7 +61,8 @@ powershell -ExecutionPolicy Bypass -File tools\set_release_secrets.ps1
 
 It sends: the release key and its passwords (from `android/key.properties`),
 `google-services.json`, `firebase_options.dart` and `app_secrets.dart`.
-Run it again when one of these files changes. GitHub keeps secrets
+Add `-FirebaseKey D:\path\service-account.json` to also send the Firebase
+key for step 6. Run it again when one of these files changes. GitHub keeps secrets
 encrypted; they cannot be read back, and they are not given to pull requests
 from forks. Anyone who can push to this repository can use them in a
 workflow, so keep push access to trusted people.

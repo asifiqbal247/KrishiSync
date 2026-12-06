@@ -30,7 +30,7 @@ Future<bool> showKsConfirm(
         width: AppSizes.modalWidth,
         padding: const EdgeInsets.all(AppSpacing.s2xl),
         decoration: BoxDecoration(
-          color: AppColors.bgPage,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(AppRadius.xl),
           boxShadow: AppShadows.dialog,
         ),
@@ -105,7 +105,7 @@ Future<void> showKsUpdate(
         width: AppSizes.modalWidth,
         padding: const EdgeInsets.all(AppSpacing.s2xl),
         decoration: BoxDecoration(
-          color: AppColors.bgPage,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(AppRadius.xl),
           boxShadow: AppShadows.dialog,
         ),
@@ -185,7 +185,7 @@ class KsTimelineItem extends StatelessWidget {
                   width: _dot,
                   height: _dot,
                   decoration: BoxDecoration(
-                    color: AppColors.bgPage,
+                    color: AppColors.bgCard,
                     shape: BoxShape.circle,
                     border: Border.all(color: AppColors.borderStrong, width: 2),
                   ),

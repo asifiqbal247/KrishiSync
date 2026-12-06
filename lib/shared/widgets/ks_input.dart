@@ -18,7 +18,7 @@ class _Label extends StatelessWidget {
 
 BoxDecoration _fieldBox({bool focused = false, bool error = false}) =>
     BoxDecoration(
-      color: AppColors.bgPage,
+      color: AppColors.bgCard,
       borderRadius: BorderRadius.circular(AppRadius.md),
       border: Border.all(
         color: error
@@ -197,7 +197,7 @@ class KsSelectField extends StatelessWidget {
         _Label(label),
         const SizedBox(height: AppSpacing.label),
         Material(
-          color: AppColors.bgPage,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(AppRadius.md),
           child: InkWell(
             onTap: onTap,
