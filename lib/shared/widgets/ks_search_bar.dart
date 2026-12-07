@@ -7,9 +7,10 @@ import '../../core/theme/app_typography.dart';
 import 'app_icon.dart';
 import 'voice_search_sheet.dart';
 
-/// HF/Search Bar (292:59): surface fill, radius 16, h 48, pl 16 pr 8, gap 8,
-/// 20px search icon (border/default, Figma 2026-12-07), Regular 14 text, 32px white mic circle
-/// with 16px brand mic. The mic does voice search (V1): the words are typed
+/// HF/Search Bar (Figma 17 Farmer Search 292:4107, 2026-12-07): white fill,
+/// 1px #ECECEC border, radius 16, h 48, pl 16 pr 8, gap 8, 20px search icon
+/// (border/strong), Regular 14 hint in #C6C6C6, 16px #C6C6C6 mic in a 32px
+/// tap area (no circle). The mic does voice search (V1): the words are typed
 /// into the field (cursor at the end, keyboard open) so the user can edit
 /// them and then press search. A button-style bar passes them to [onVoice]
 /// instead (e.g. open the search screen with them).
@@ -96,7 +97,8 @@ class _KsSearchBarState extends State<KsSearchBar> {
       height: AppSizes.searchHeight,
       padding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.bgSurface,
+        color: AppColors.searchBg,
+        border: Border.all(color: AppColors.searchBorder),
         borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
       child: Row(
@@ -104,7 +106,7 @@ class _KsSearchBarState extends State<KsSearchBar> {
           const AppIcon(
             AppIcons.search,
             size: _searchIcon,
-            color: AppColors.borderDefault,
+            color: AppColors.borderStrong,
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
@@ -126,7 +128,7 @@ class _KsSearchBarState extends State<KsSearchBar> {
                   border: InputBorder.none,
                   hintText: hint,
                   hintStyle: AppTypography.bodyMedium.normal.withColor(
-                    AppColors.textSecondary,
+                    AppColors.searchHint,
                   ),
                 ),
               ),
@@ -134,7 +136,7 @@ class _KsSearchBarState extends State<KsSearchBar> {
           ),
           const SizedBox(width: AppSpacing.sm),
           Material(
-            color: AppColors.bgCard,
+            type: MaterialType.transparency,
             shape: const CircleBorder(),
             child: InkWell(
               customBorder: const CircleBorder(),
@@ -145,7 +147,7 @@ class _KsSearchBarState extends State<KsSearchBar> {
                   child: AppIcon(
                     AppIcons.mic,
                     size: AppSizes.iconXs,
-                    color: AppColors.iconBrand,
+                    color: AppColors.searchHint,
                   ),
                 ),
               ),

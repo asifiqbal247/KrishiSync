@@ -200,6 +200,12 @@ abstract final class AppColors {
   /// Price / tip card border (#E0E0E0 in Figma cards).
   static const cardBorder = Color(0xFFE0E0E0);
 
+  // Search bar (Figma 17 Farmer Search, 292:4107, owner's edit 2026-12-07):
+  // white with a light border, light-grey hint and mic.
+  static const searchBg = bgCard;
+  static const searchBorder = Color(0xFFECECEC);
+  static const searchHint = Color(0xFFC6C6C6);
+
   /// Tip card thumb background (#F3F3F3).
   static const tipThumbBg = Color(0xFFF3F3F3);
 }
