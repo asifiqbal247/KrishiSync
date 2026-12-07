@@ -123,7 +123,7 @@ class FarmerHomeScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphLeaf,
+                  icon: AppIcons.actSell,
                   title: l.homeSellCrop,
                   hint: l.homeSellCropSub,
                   onTap: () =>
@@ -133,7 +133,7 @@ class FarmerHomeScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphList,
+                  icon: AppIcons.actListings,
                   title: l.homeMyListings,
                   hint: l.homeMyListingsSub(Fmt.digits(context, '$running')),
                   onTap: () => context.push(Routes.farmerListings),
@@ -147,7 +147,7 @@ class FarmerHomeScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphTrendUp,
+                  icon: AppIcons.actDemand,
                   title: l.homeBuyerDemand,
                   hint: l.homeBuyerDemandSub,
                   onTap: () => context.push(Routes.buyerDemands),
@@ -156,7 +156,7 @@ class FarmerHomeScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphWallet,
+                  icon: AppIcons.actPayments,
                   title: l.homePayments,
                   hint: l.homePaymentsSub(
                     Fmt.taka(context, () {

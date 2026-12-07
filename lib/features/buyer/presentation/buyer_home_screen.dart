@@ -157,7 +157,7 @@ class BuyerHomeScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphDemand,
+                  icon: AppIcons.actPostDemand,
                   title: l.actPostDemand,
                   hint: l.actPostDemandSub,
                   onTap: () =>
@@ -167,7 +167,7 @@ class BuyerHomeScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphMarket,
+                  icon: AppIcons.actMarket,
                   title: l.actMarket,
                   hint: l.actMarketSub(Fmt.digits(context, '${active.length}')),
                   onTap: () {
@@ -186,7 +186,7 @@ class BuyerHomeScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.tipClipboard,
+                  icon: AppIcons.actProcurement,
                   title: l.actProcurement,
                   hint: l.actProcurementSub,
                   onTap: () => context.push(Routes.procurement),
@@ -195,7 +195,7 @@ class BuyerHomeScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphTruck,
+                  icon: AppIcons.actBookTruck,
                   title: l.actBookTruck,
                   hint: l.actBookTruckSub,
                   onTap: () => context.push(Routes.buyerTransport),

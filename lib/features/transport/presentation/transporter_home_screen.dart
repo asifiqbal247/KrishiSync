@@ -120,7 +120,7 @@ class TransporterHomeScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphBox,
+                  icon: AppIcons.actFindLoads,
                   title: l.trFindLoads,
                   hint: l.trFindLoadsSub(Fmt.digits(context, '$nearbyCount')),
                   onTap: () => context.push(Routes.trLoads),
@@ -129,7 +129,7 @@ class TransporterHomeScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphTruck,
+                  icon: AppIcons.actMyJobs,
                   title: l.trMyJobs,
                   hint: l.trMyJobsSub(Fmt.digits(context, '${active.length}')),
                   onTap: () => tab(1),
@@ -143,7 +143,7 @@ class TransporterHomeScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphMap,
+                  icon: AppIcons.actReturnLoads,
                   title: l.trReturnLoads,
                   hint: l.trReturnLoadsSub,
                   onTap: () => context.push(Routes.trReturnLoads),
@@ -152,7 +152,7 @@ class TransporterHomeScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: KsActionTile(
-                  icon: AppUi.glyphWallet,
+                  icon: AppIcons.actEarnings,
                   title: l.trEarnings,
                   hint: l.trEarningsSub(Fmt.taka(context, weekTotal)),
                   onTap: () => tab(2),

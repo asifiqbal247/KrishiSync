@@ -65,6 +65,22 @@ abstract final class AppIcons {
 
   /// HF/App Bar back button (44×44 box, stroke 2).
   static const appBack = '$_p/app_back.svg';
+
+  // Quick-action pictures on the role homes (owner's reference, 2026-12-07):
+  // flat colour icons with a thin dark outline, 48 grid. Colours are in the
+  // files (Figma: HF – Assets, glyph/act-*).
+  static const actSell = '$_p/act_sell.svg';
+  static const actListings = '$_p/act_listings.svg';
+  static const actDemand = '$_p/act_demand.svg';
+  static const actPayments = '$_p/act_payments.svg';
+  static const actPostDemand = '$_p/act_post_demand.svg';
+  static const actMarket = '$_p/act_market.svg';
+  static const actProcurement = '$_p/act_procurement.svg';
+  static const actBookTruck = '$_p/act_book_truck.svg';
+  static const actFindLoads = '$_p/act_find_loads.svg';
+  static const actMyJobs = '$_p/act_my_jobs.svg';
+  static const actReturnLoads = '$_p/act_return_loads.svg';
+  static const actEarnings = '$_p/act_earnings.svg';
 }
 
 abstract final class AppImages {

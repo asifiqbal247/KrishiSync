@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/formatters.dart';
@@ -132,7 +133,9 @@ class KsActionTile extends StatelessWidget {
     this.primary = false,
   });
 
-  final String icon; // image asset (glyph png/webp)
+  /// Image asset (glyph png/webp) or a colour picture svg (AppIcons.act*,
+  /// drawn 30px so its detail stays readable).
+  final String icon;
   final String title;
   final String hint;
   final VoidCallback onTap;
@@ -140,6 +143,7 @@ class KsActionTile extends StatelessWidget {
 
   static const _wrap = 44.0;
   static const _icon = 26.0;
+  static const _picture = 30.0;
   static const _pad = 14.0;
 
   @override
@@ -179,8 +183,11 @@ class KsActionTile extends StatelessWidget {
                         borderRadius:
                             BorderRadius.circular(AppRadius.actionIcon),
                       ),
-                      child: Image.asset(icon,
-                          width: _icon, height: _icon, fit: BoxFit.contain),
+                      child: icon.endsWith('.svg')
+                          ? SvgPicture.asset(icon,
+                              width: _picture, height: _picture)
+                          : Image.asset(icon,
+                              width: _icon, height: _icon, fit: BoxFit.contain),
                     ),
                     const Spacer(),
                     AppIcon(AppIcons.chevronRight,
